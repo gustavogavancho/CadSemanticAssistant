@@ -1,0 +1,265 @@
+using System.Text;
+using System.Text.Json;
+using CadSemanticAssistant.Application.Catalog;
+using CadSemanticAssistant.Application.Insertions.Interpretetions;
+using CadSemanticAssistant.Application.Interaction;
+using CadSemanticAssistant.Domain.Catalog;
+using CadSemanticAssistant.Domain.Insertions;
+using OpenAI.Chat;
+
+namespace CadSemanticAssistant.Infrastructure.AI.OpenAI.NaturalLanguage;
+
+/// <summary>
+/// Separate from the v1.0 semantic QUERY interpreter. Interpret only:
+/// never execute AutoCAD commands, infer CAD coordinates or modify drawings.
+/// </summary>
+public sealed class OpenAiBlockInsertionIntentInterpreter : IBlockInsertionIntentInterpreter
+{
+    private readonly IBlockCatalogProvider _catalogProvider;
+    private readonly string? _apiKey;
+    private readonly string? _model;
+    private readonly string _effort;
+    private ChatClient? _client;
+
+    public OpenAiBlockInsertionIntentInterpreter(
+        IBlockCatalogProvider catalogProvider,
+        string? apiKey,
+        string? model,
+        string? reasoningEffort = null)
+    {
+        _catalogProvider = catalogProvider ?? throw new ArgumentNullException(nameof(catalogProvider));
+        _apiKey = apiKey;
+        _model = model;
+        _effort = OpenAiNaturalLanguageQueryInterpreter.ParseReasoningEffort(reasoningEffort);
+    }
+
+    public async Task<BlockInsertionRequest> InterpretAsync(
+        string utterance,
+        InteractionContext context,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(utterance))
+        {
+            throw new ArgumentException("La instrucción no puede estar vacía.", nameof(utterance));
+        }
+
+        ArgumentNullException.ThrowIfNull(context);
+
+        BlockCatalog catalog = _catalogProvider.GetCatalog();
+        List<ChatMessage> messages =
+        [
+            new SystemChatMessage(BuildPrompt(catalog, context)),
+            new UserChatMessage(utterance)
+        ];
+        ChatCompletionOptions options = new()
+        {
+#pragma warning disable OPENAI001
+            ReasoningEffortLevel = _effort switch
+            {
+                "low" => ChatReasoningEffortLevel.Low,
+                "medium" => ChatReasoningEffortLevel.Medium,
+                _ => ChatReasoningEffortLevel.High
+            },
+#pragma warning restore OPENAI001
+            ResponseFormat = ChatResponseFormat.CreateJsonSchemaFormat(
+                jsonSchemaFormatName: "cad_insertion_intent",
+                jsonSchema: BinaryData.FromBytes(Encoding.UTF8.GetBytes(Schema)),
+                jsonSchemaIsStrict: true)
+        };
+        ChatCompletion completion = await GetClient().CompleteChatAsync(
+            messages, options, cancellationToken);
+        string? json = completion.Content.FirstOrDefault()?.Text;
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            throw new InvalidOperationException("OpenAI devolvió una respuesta vacía.");
+        }
+
+        return ParseResponse(json, utterance);
+    }
+
+    private ChatClient GetClient()
+    {
+        if (_client is not null)
+        {
+            return _client;
+        }
+
+        if (string.IsNullOrWhiteSpace(_apiKey))
+        {
+            throw new InvalidOperationException("OPENAI_API_KEY no está configurada.");
+        }
+
+        if (string.IsNullOrWhiteSpace(_model))
+        {
+            throw new InvalidOperationException("CSA_OPENAI_MODEL no está configurada.");
+        }
+
+        _client = new ChatClient(_model, _apiKey);
+        return _client;
+    }
+
+    private static string BuildPrompt(BlockCatalog catalog, InteractionContext context)
+    {
+        StringBuilder prompt = new();
+        prompt.AppendLine("""
+            You are an intent INTERPRETER for a read-only CAD insertion prototype.
+            Classify the instruction as Insert, Query, or Unsupported.
+            If it is a query such as 'busca', 'cuenta', 'muestra', use Query;
+            the existing query pipeline handles queries separately.
+            An Insert instruction in v1.3 may request ONE block model with quantity 1..6.
+            If multiple DIFFERENT models are requested in one utterance, classify
+            as Unsupported. NEVER silently omit any requested model or requirement.
+            Map the requested model to the EXACT catalog blockName; unknown models
+            must preserve their requested name for the deterministic validator.
+            Attributes are explicitly stated user values ONLY. The application
+            supplies fixed MODEL/TYPE attributes and provisional INSTANCE_CODE.
+            Do NOT invent missing HEIGHT, CAPACITY, PARENT_CODE or other values.
+            Convert user-specified dimensions for catalog numeric attributes to
+            catalog units (e.g. 12 m -> 12000 mm). Store numbers as strings
+            with invariant decimal point and no unit text.
+            Do NOT invent coordinates, CAD handles, ObjectIds or anchor IDs.
+            For spatial requests, capture reference (SelectedEntity, InstanceCode,
+            Unresolved, None), direction (Right, Left, Above, Below, None, Unresolved),
+            spacing and clearance in mm. A statement 'esta máquina' can refer to
+            SelectedEntity only when the utterance explicitly says selected/this.
+            If it references 'MX100' as a model without uniquely identifying an
+            instance, Reference=Unresolved, not InstanceCode.
+            Capture ALL other requested spatial requirements, such as inside a
+            specific area, along a wall, no collisions, rotations, etc., in
+            unsupportedRequirements as ORIGINAL short phrases. Never discard them.
+            A generic 'sin colisiones' goes to unsupportedRequirements until v1.4.
+            Fill every schema field, use null for unspecified numeric/string values.
+            This output is NOT an insertion command or a geometry-verified plan.
+            """);
+        prompt.AppendLine($"Selected semantic entities: {context.SelectedEntities.Count}.");
+        prompt.AppendLine("CATALOG:");
+        foreach (CatalogBlockDefinition block in catalog.CatalogItems)
+        {
+            prompt.AppendLine($"- {block.BlockName}, type={block.SemanticType}:");
+            foreach (CatalogAttributeDefinition attribute in block.Attributes)
+            {
+                string fix = attribute.FixedValue is null ? "" : $", fixed={attribute.FixedValue}";
+                string unit = attribute.Unit is null ? "" : $", unit={attribute.Unit}";
+                prompt.AppendLine($"    {attribute.Name}: {attribute.Type}{fix}{unit}");
+            }
+        }
+        return prompt.ToString();
+    }
+
+    internal static BlockInsertionRequest ParseResponse(string json, string originalText)
+    {
+        AiInsertionDto? dto = JsonSerializer.Deserialize<AiInsertionDto>(json,
+            new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+        if (dto is null || dto.Placement is null)
+        {
+            throw new InvalidOperationException("La salida estructurada no es válida.");
+        }
+
+        if (!Enum.TryParse(dto.Intent, ignoreCase: true, out CadInstructionKind kind) ||
+            !Enum.IsDefined(kind))
+        {
+            throw new InvalidOperationException("Intención de IA no reconocida.");
+        }
+
+        if (!Enum.TryParse(dto.Placement.Reference, true, out PlacementReference reference) ||
+            !Enum.IsDefined(reference))
+        {
+            reference = PlacementReference.Unresolved;
+        }
+
+        if (!Enum.TryParse(dto.Placement.Direction, true, out RelativeDirection direction) ||
+            !Enum.IsDefined(direction))
+        {
+            direction = RelativeDirection.Unresolved;
+        }
+
+        Dictionary<string, string?> attributes = new(StringComparer.OrdinalIgnoreCase);
+        foreach (AiAttributeDto attribute in dto.Attributes ?? [])
+        {
+            if (string.IsNullOrWhiteSpace(attribute.Name) ||
+                !attributes.TryAdd(attribute.Name.Trim(), attribute.Value))
+            {
+                // Reject ambiguous LLM payloads; no last-value-wins semantics.
+                throw new InvalidOperationException("La IA devolvió atributos duplicados o sin nombre.");
+            }
+        }
+        return new BlockInsertionRequest
+        {
+            OriginalText = originalText,
+            Kind = kind,
+            BlockName = dto.BlockName?.Trim() ?? string.Empty,
+            Quantity = dto.Quantity,
+            Attributes = attributes,
+            Placement = new PlacementSpecification
+            {
+                Reference = reference,
+                Direction = direction,
+                ReferenceInstanceCode = dto.Placement.ReferenceInstanceCode,
+                InterBlockSpacingMm = dto.Placement.InterBlockSpacingMm,
+                MinimumClearanceMm = dto.Placement.MinimumClearanceMm,
+                UnsupportedRequirements = dto.Placement.UnsupportedRequirements ?? []
+            }
+        };
+    }
+
+    internal sealed class AiInsertionDto
+    {
+        public string? Intent { get; set; }
+        public string? BlockName { get; set; }
+        public int Quantity { get; set; }
+        public List<AiAttributeDto>? Attributes { get; set; }
+        public AiPlacementDto? Placement { get; set; }
+    }
+    internal sealed class AiAttributeDto
+    {
+        public string Name { get; set; } = string.Empty;
+        public string? Value { get; set; }
+    }
+    internal sealed class AiPlacementDto
+    {
+        public string? Reference { get; set; }
+        public string? Direction { get; set; }
+        public string? ReferenceInstanceCode { get; set; }
+        public double? InterBlockSpacingMm { get; set; }
+        public double? MinimumClearanceMm { get; set; }
+        public List<string>? UnsupportedRequirements { get; set; }
+    }
+
+    // Strict JSON Schema compatible with the OpenAI.Chat 2.14.0 structured output pattern.
+    private const string Schema = """
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "intent": { "type": "string", "enum": ["Insert", "Query", "Unsupported"] },
+        "blockName": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "value": { "type": ["string", "null"] }
+            },
+            "required": ["name", "value"]
+          }
+        },
+        "placement": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "reference": { "type": "string", "enum": ["None", "SelectedEntity", "InstanceCode", "Unresolved"] },
+            "direction": { "type": "string", "enum": ["None", "Right", "Left", "Above", "Below", "Unresolved"] },
+            "referenceInstanceCode": { "type": ["string", "null"] },
+            "interBlockSpacingMm": { "type": ["number", "null"] },
+            "minimumClearanceMm": { "type": ["number", "null"] },
+            "unsupportedRequirements": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": ["reference", "direction", "referenceInstanceCode",
+                       "interBlockSpacingMm", "minimumClearanceMm", "unsupportedRequirements"]
+        }
+      },
+      "required": ["intent", "blockName", "quantity", "attributes", "placement"]
+    }
+    """;
+}

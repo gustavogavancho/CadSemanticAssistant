@@ -7,3 +7,4 @@ using CadSemanticAssistant.Plugin.Commands;
 [assembly: CommandClass(typeof(CadCommands))]
 [assembly: CommandClass(typeof(BlockCatalogCommands))]
 [assembly: CommandClass(typeof(TestDataCommands))]
+[assembly: CommandClass(typeof(InsertionInterpretationCommands))]
