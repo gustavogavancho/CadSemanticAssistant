@@ -1,0 +1,2557 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "CSA-GEO-v1.4-A3",
+  "description": "Fixed, manually specified WCS-XY footprint planning acceptance cases. Created before running GeometryPlanningBenchmarkRunner. No DWG/LLM.",
+  "coordinateToleranceMm": 0.001,
+  "cases": [
+    {
+      "caseId": "GEO-001",
+      "category": "relative",
+      "description": "Rack to right of selected rack",
+      "existing": [
+        {
+          "key": "ref",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "ref"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Right",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 4500,
+            "yMm": 0,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-002",
+      "category": "relative",
+      "description": "Rack left of selected rack",
+      "existing": [
+        {
+          "key": "ref",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "ref"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Left",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": -4500,
+            "yMm": 0,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-003",
+      "category": "relative",
+      "description": "Rack above selected rack",
+      "existing": [
+        {
+          "key": "ref",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "ref"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Above",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 0,
+            "yMm": 1500,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-004",
+      "category": "relative",
+      "description": "Rack below selected rack",
+      "existing": [
+        {
+          "key": "ref",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "ref"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Below",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 0,
+            "yMm": -1500,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-005",
+      "category": "relative",
+      "description": "Rack to right of circular machine",
+      "existing": [
+        {
+          "key": "m",
+          "blockName": "MACHINE_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "m"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Right",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 1500,
+            "yMm": -500,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-006",
+      "category": "relative",
+      "description": "Rack to left of circular machine",
+      "existing": [
+        {
+          "key": "m",
+          "blockName": "MACHINE_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "m"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Left",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": -5500,
+            "yMm": -500,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-007",
+      "category": "relative",
+      "description": "Rack above circular machine",
+      "existing": [
+        {
+          "key": "m",
+          "blockName": "MACHINE_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "m"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Above",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": -2000,
+            "yMm": 1500,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-008",
+      "category": "relative",
+      "description": "Rack below circular machine",
+      "existing": [
+        {
+          "key": "m",
+          "blockName": "MACHINE_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "m"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Below",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": -2000,
+            "yMm": -2500,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-009",
+      "category": "relative",
+      "description": "Reference block rotation uses global AABB",
+      "existing": [
+        {
+          "key": "ref",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 1.5707963267948966,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "ref"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Right",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 500,
+            "yMm": 1500,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-010",
+      "category": "rotation",
+      "description": "Rotated proposal uses rotated AABB",
+      "existing": [
+        {
+          "key": "ref",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 1.5707963267948966
+        }
+      ],
+      "selectedExistingKeys": [
+        "ref"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Right",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 5500,
+            "yMm": -1500,
+            "rotationRadians": 1.5707963267948966
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-011",
+      "category": "relative",
+      "description": "Instance code case-insensitive lookup",
+      "existing": [
+        {
+          "key": "x",
+          "blockName": "MACHINE_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": "MA-001"
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "InstanceCode",
+        "direction": "Right",
+        "referenceInstanceCode": " ma-001 ",
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 1500,
+            "yMm": -500,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-012",
+      "category": "batch",
+      "description": "Two racks to right of machine, separate gaps",
+      "existing": [
+        {
+          "key": "m",
+          "blockName": "MACHINE_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        },
+        {
+          "key": "p2",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "m"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Right",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": 1500,
+        "minimumClearanceMm": 500,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 1500,
+            "yMm": -500,
+            "rotationRadians": 0
+          },
+          {
+            "key": "p2",
+            "xMm": 7000,
+            "yMm": -500,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-013",
+      "category": "batch",
+      "description": "Three racks vertically with fallback 500",
+      "existing": [
+        {
+          "key": "ref",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        },
+        {
+          "key": "p2",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        },
+        {
+          "key": "p3",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "ref"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Above",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 0,
+            "yMm": 1500,
+            "rotationRadians": 0
+          },
+          {
+            "key": "p2",
+            "xMm": 0,
+            "yMm": 3000,
+            "rotationRadians": 0
+          },
+          {
+            "key": "p3",
+            "xMm": 0,
+            "yMm": 4500,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-014",
+      "category": "relative",
+      "description": "Small circular complement left of rack",
+      "existing": [
+        {
+          "key": "ref",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "BEACON_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "ref"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Left",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": -650,
+            "yMm": 500,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-015",
+      "category": "relative",
+      "description": "Button above circular machine",
+      "existing": [
+        {
+          "key": "m",
+          "blockName": "MACHINE_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "BUTTON_STATION_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "m"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Above",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 0,
+            "yMm": 1650,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-016",
+      "category": "relative",
+      "description": "Rack right of centered machine polygon",
+      "existing": [
+        {
+          "key": "c",
+          "blockName": "MACHINE_C",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "c"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Right",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 2000,
+            "yMm": -500,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-017",
+      "category": "clearance",
+      "description": "Three meters minimum from circular machine",
+      "existing": [
+        {
+          "key": "m",
+          "blockName": "MACHINE_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "m"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Right",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": 3000,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 4000,
+            "yMm": -500,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-018",
+      "category": "clearance",
+      "description": "Zero clearance still uses default gap 500",
+      "existing": [
+        {
+          "key": "ref",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "ref"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Right",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": 0,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 4500,
+            "yMm": 0,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-019",
+      "category": "absolute",
+      "description": "Single rack absolute positive coordinates",
+      "existing": [],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "None",
+        "direction": "None",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": [
+        1234,
+        5678
+      ],
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 1234,
+            "yMm": 5678,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-020",
+      "category": "absolute",
+      "description": "Two racks absolute right with explicit 1200 gap",
+      "existing": [],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        },
+        {
+          "key": "p2",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "None",
+        "direction": "None",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": 1200,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": [
+        100,
+        200
+      ],
+      "absoluteBatchDirection": "Right",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 100,
+            "yMm": 200,
+            "rotationRadians": 0
+          },
+          {
+            "key": "p2",
+            "xMm": 5300,
+            "yMm": 200,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-021",
+      "category": "absolute",
+      "description": "Three racks absolute left with 600 gap",
+      "existing": [],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        },
+        {
+          "key": "p2",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        },
+        {
+          "key": "p3",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "None",
+        "direction": "None",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": 600,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": [
+        100,
+        200
+      ],
+      "absoluteBatchDirection": "Left",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 100,
+            "yMm": 200,
+            "rotationRadians": 0
+          },
+          {
+            "key": "p2",
+            "xMm": -4500,
+            "yMm": 200,
+            "rotationRadians": 0
+          },
+          {
+            "key": "p3",
+            "xMm": -9100,
+            "yMm": 200,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-022",
+      "category": "absolute",
+      "description": "Two round machines absolute above",
+      "existing": [],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "MACHINE_A",
+          "rotationRadians": 0
+        },
+        {
+          "key": "p2",
+          "blockName": "MACHINE_B",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "None",
+        "direction": "None",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": [
+        100,
+        200
+      ],
+      "absoluteBatchDirection": "Above",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 100,
+            "yMm": 200,
+            "rotationRadians": 0
+          },
+          {
+            "key": "p2",
+            "xMm": 100,
+            "yMm": 2700,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-023",
+      "category": "absolute",
+      "description": "Absolute rack with 90deg rotation",
+      "existing": [],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 1.5707963267948966
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "None",
+        "direction": "None",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": [
+        200,
+        300
+      ],
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 200,
+            "yMm": 300,
+            "rotationRadians": 1.5707963267948966
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-024",
+      "category": "collision",
+      "description": "Existing obstacle overlaps proposed AABB footprint",
+      "existing": [
+        {
+          "key": "ref",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        },
+        {
+          "key": "obstacle",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            4600,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "ref"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Right",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Conflicted",
+        "planningIssueCodes": [
+          "PLN-005"
+        ],
+        "geometryIssueCodes": [
+          "GEOM-001"
+        ],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 4500,
+            "yMm": 0,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": [
+          {
+            "ruleCode": "GEOM-001",
+            "firstKey": "p1",
+            "secondKey": "obstacle",
+            "measuredClearanceMm": 0,
+            "requiredClearanceMm": 0
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "GEO-025",
+      "category": "collision",
+      "description": "Existing obstacle violates 1000 mm clearance",
+      "existing": [
+        {
+          "key": "ref",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        },
+        {
+          "key": "obstacle",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            9500,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "ref"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Right",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": 1000,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Conflicted",
+        "planningIssueCodes": [
+          "PLN-005"
+        ],
+        "geometryIssueCodes": [
+          "GEOM-002"
+        ],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 5000,
+            "yMm": 0,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": [
+          {
+            "ruleCode": "GEOM-002",
+            "firstKey": "p1",
+            "secondKey": "obstacle",
+            "measuredClearanceMm": 500,
+            "requiredClearanceMm": 1000
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "GEO-026",
+      "category": "collision",
+      "description": "Explicit 500 mm spacing smaller than global 1000 clearance",
+      "existing": [],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        },
+        {
+          "key": "p2",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "None",
+        "direction": "None",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": 500,
+        "minimumClearanceMm": 1000,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": [
+        0,
+        0
+      ],
+      "absoluteBatchDirection": "Right",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Conflicted",
+        "planningIssueCodes": [
+          "PLN-005"
+        ],
+        "geometryIssueCodes": [
+          "GEOM-002"
+        ],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 0,
+            "yMm": 0,
+            "rotationRadians": 0
+          },
+          {
+            "key": "p2",
+            "xMm": 4500,
+            "yMm": 0,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": [
+          {
+            "ruleCode": "GEOM-002",
+            "firstKey": "p1",
+            "secondKey": "p2",
+            "measuredClearanceMm": 500,
+            "requiredClearanceMm": 1000
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "GEO-027",
+      "category": "collision",
+      "description": "Explicit zero spacing means contact",
+      "existing": [],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        },
+        {
+          "key": "p2",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "None",
+        "direction": "None",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": 0,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": [
+        0,
+        0
+      ],
+      "absoluteBatchDirection": "Right",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Conflicted",
+        "planningIssueCodes": [
+          "PLN-005"
+        ],
+        "geometryIssueCodes": [
+          "GEOM-001"
+        ],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 0,
+            "yMm": 0,
+            "rotationRadians": 0
+          },
+          {
+            "key": "p2",
+            "xMm": 4000,
+            "yMm": 0,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": [
+          {
+            "ruleCode": "GEOM-001",
+            "firstKey": "p1",
+            "secondKey": "p2",
+            "measuredClearanceMm": 0,
+            "requiredClearanceMm": 0
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "GEO-028",
+      "category": "collision",
+      "description": "Overlap of two circles in world coordinates",
+      "existing": [
+        {
+          "key": "c",
+          "blockName": "MACHINE_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "MACHINE_B",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "None",
+        "direction": "None",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": [
+        500,
+        0
+      ],
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Conflicted",
+        "planningIssueCodes": [
+          "PLN-005"
+        ],
+        "geometryIssueCodes": [
+          "GEOM-001"
+        ],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 500,
+            "yMm": 0,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": [
+          {
+            "ruleCode": "GEOM-001",
+            "firstKey": "p1",
+            "secondKey": "c",
+            "measuredClearanceMm": 0,
+            "requiredClearanceMm": 0
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "GEO-029",
+      "category": "clearance",
+      "description": "Absolute rack 700mm from machine with 500mm minimum",
+      "existing": [
+        {
+          "key": "m",
+          "blockName": "MACHINE_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "None",
+        "direction": "None",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": 500,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": [
+        1700,
+        -500
+      ],
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 1700,
+            "yMm": -500,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-030",
+      "category": "collision",
+      "description": "Absolute rack 600mm from circle violates minimum 1000",
+      "existing": [
+        {
+          "key": "m",
+          "blockName": "MACHINE_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "None",
+        "direction": "None",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": 1000,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": [
+        1600,
+        -500
+      ],
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Conflicted",
+        "planningIssueCodes": [
+          "PLN-005"
+        ],
+        "geometryIssueCodes": [
+          "GEOM-002"
+        ],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 1600,
+            "yMm": -500,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": [
+          {
+            "ruleCode": "GEOM-002",
+            "firstKey": "p1",
+            "secondKey": "m",
+            "measuredClearanceMm": 600,
+            "requiredClearanceMm": 1000
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "GEO-031",
+      "category": "existing_policy",
+      "description": "Existing-to-existing collisions do not affect candidate feasibility",
+      "existing": [
+        {
+          "key": "a",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        },
+        {
+          "key": "b",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            1000,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "None",
+        "direction": "None",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": [
+        20000,
+        0
+      ],
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 20000,
+            "yMm": 0,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-032",
+      "category": "clarification",
+      "description": "Absolute placement lacking explicit anchor",
+      "existing": [],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "None",
+        "direction": "None",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "NeedsClarification",
+        "planningIssueCodes": [
+          "PLN-002"
+        ],
+        "geometryIssueCodes": [],
+        "positions": [],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-033",
+      "category": "clarification",
+      "description": "Multiple absolute candidates without distribution direction",
+      "existing": [],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        },
+        {
+          "key": "p2",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "None",
+        "direction": "None",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": [
+        0,
+        0
+      ],
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "NeedsClarification",
+        "planningIssueCodes": [
+          "PLN-002"
+        ],
+        "geometryIssueCodes": [],
+        "positions": [],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-034",
+      "category": "clarification",
+      "description": "Ambiguous relative reference",
+      "existing": [
+        {
+          "key": "ref",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "Unresolved",
+        "direction": "Right",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "NeedsClarification",
+        "planningIssueCodes": [
+          "PLN-001"
+        ],
+        "geometryIssueCodes": [],
+        "positions": [],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-035",
+      "category": "clarification",
+      "description": "Ambiguous relative direction",
+      "existing": [
+        {
+          "key": "ref",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "ref"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Unresolved",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "NeedsClarification",
+        "planningIssueCodes": [
+          "PLN-001"
+        ],
+        "geometryIssueCodes": [],
+        "positions": [],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-036",
+      "category": "clarification",
+      "description": "No selected reference block",
+      "existing": [
+        {
+          "key": "ref",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Right",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "NeedsClarification",
+        "planningIssueCodes": [
+          "PLN-001"
+        ],
+        "geometryIssueCodes": [],
+        "positions": [],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-037",
+      "category": "clarification",
+      "description": "Multiple selected reference blocks",
+      "existing": [
+        {
+          "key": "ref",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        },
+        {
+          "key": "other",
+          "blockName": "MACHINE_A",
+          "originMm": [
+            10000,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "ref",
+        "other"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Right",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "NeedsClarification",
+        "planningIssueCodes": [
+          "PLN-001"
+        ],
+        "geometryIssueCodes": [],
+        "positions": [],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-038",
+      "category": "clarification",
+      "description": "No instance code for reference",
+      "existing": [
+        {
+          "key": "ref",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "InstanceCode",
+        "direction": "Left",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "NeedsClarification",
+        "planningIssueCodes": [
+          "PLN-001"
+        ],
+        "geometryIssueCodes": [],
+        "positions": [],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-039",
+      "category": "clarification",
+      "description": "Duplicated instance code is ambiguous",
+      "existing": [
+        {
+          "key": "a",
+          "blockName": "MACHINE_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": "MA-001"
+        },
+        {
+          "key": "b",
+          "blockName": "MACHINE_B",
+          "originMm": [
+            10000,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": "MA-001"
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "InstanceCode",
+        "direction": "Right",
+        "referenceInstanceCode": "MA-001",
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "NeedsClarification",
+        "planningIssueCodes": [
+          "PLN-001"
+        ],
+        "geometryIssueCodes": [],
+        "positions": [],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-040",
+      "category": "clarification",
+      "description": "Selected key is not present in the scene",
+      "existing": [
+        {
+          "key": "ref",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "missing"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Right",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": null,
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "NeedsClarification",
+        "planningIssueCodes": [
+          "PLN-001"
+        ],
+        "geometryIssueCodes": [],
+        "positions": [],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-041",
+      "category": "clarification",
+      "description": "Unsupported alignment must not be discarded",
+      "existing": [],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "None",
+        "direction": "None",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": [
+          "Alinear con pared norte"
+        ]
+      },
+      "absoluteOriginMm": [
+        0,
+        0
+      ],
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "NeedsClarification",
+        "planningIssueCodes": [
+          "PLN-003"
+        ],
+        "geometryIssueCodes": [],
+        "positions": [],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-042",
+      "category": "invalid",
+      "description": "Unknown proposed catalog model",
+      "existing": [],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_NOT_IN_CATALOG",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "None",
+        "direction": "None",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": [
+        0,
+        0
+      ],
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "InvalidInput",
+        "planningIssueCodes": [
+          "PLN-004"
+        ],
+        "geometryIssueCodes": [],
+        "positions": [],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-043",
+      "category": "invalid",
+      "description": "Duplicate identifier across old and proposed",
+      "existing": [
+        {
+          "key": "P1",
+          "blockName": "MACHINE_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "None",
+        "direction": "None",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": [
+        3000,
+        0
+      ],
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "InvalidInput",
+        "planningIssueCodes": [
+          "PLN-004"
+        ],
+        "geometryIssueCodes": [],
+        "positions": [],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-044",
+      "category": "invalid",
+      "description": "Negative minimum clearance",
+      "existing": [],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "None",
+        "direction": "None",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": -1,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": [
+        0,
+        0
+      ],
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "InvalidInput",
+        "planningIssueCodes": [
+          "PLN-004"
+        ],
+        "geometryIssueCodes": [],
+        "positions": [],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-045",
+      "category": "invalid",
+      "description": "Negative explicit spacing",
+      "existing": [],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "None",
+        "direction": "None",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": -10,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": [
+        0,
+        0
+      ],
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "InvalidInput",
+        "planningIssueCodes": [
+          "PLN-004"
+        ],
+        "geometryIssueCodes": [],
+        "positions": [],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-046",
+      "category": "invalid",
+      "description": "Contradictory relative reference and absolute anchor",
+      "existing": [
+        {
+          "key": "ref",
+          "blockName": "RACK_SC2_A",
+          "originMm": [
+            0,
+            0
+          ],
+          "rotationRadians": 0,
+          "instanceCode": null
+        }
+      ],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [
+        "ref"
+      ],
+      "placement": {
+        "reference": "SelectedEntity",
+        "direction": "Right",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": [
+        0,
+        0
+      ],
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "InvalidInput",
+        "planningIssueCodes": [
+          "PLN-004"
+        ],
+        "geometryIssueCodes": [],
+        "positions": [],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-047",
+      "category": "clarification",
+      "description": "Relative direction given without entity reference",
+      "existing": [],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "None",
+        "direction": "Right",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": null,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": [
+        0,
+        0
+      ],
+      "absoluteBatchDirection": "None",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "NeedsClarification",
+        "planningIssueCodes": [
+          "PLN-001"
+        ],
+        "geometryIssueCodes": [],
+        "positions": [],
+        "conflicts": []
+      }
+    },
+    {
+      "caseId": "GEO-048",
+      "category": "clearance",
+      "description": "Fallback group spacing respects minimum clearance",
+      "existing": [],
+      "proposed": [
+        {
+          "key": "p1",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        },
+        {
+          "key": "p2",
+          "blockName": "RACK_SC2_A",
+          "rotationRadians": 0
+        }
+      ],
+      "selectedExistingKeys": [],
+      "placement": {
+        "reference": "None",
+        "direction": "None",
+        "referenceInstanceCode": null,
+        "interBlockSpacingMm": null,
+        "minimumClearanceMm": 1500,
+        "unsupportedRequirements": []
+      },
+      "absoluteOriginMm": [
+        0,
+        0
+      ],
+      "absoluteBatchDirection": "Right",
+      "defaultReferenceGapMm": 500,
+      "defaultInterBlockGapMm": 500,
+      "expected": {
+        "status": "Planned",
+        "planningIssueCodes": [],
+        "geometryIssueCodes": [],
+        "positions": [
+          {
+            "key": "p1",
+            "xMm": 0,
+            "yMm": 0,
+            "rotationRadians": 0
+          },
+          {
+            "key": "p2",
+            "xMm": 5500,
+            "yMm": 0,
+            "rotationRadians": 0
+          }
+        ],
+        "conflicts": []
+      }
+    }
+  ]
+}
