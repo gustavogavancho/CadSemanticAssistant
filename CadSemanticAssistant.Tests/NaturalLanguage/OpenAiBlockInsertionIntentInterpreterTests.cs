@@ -75,4 +75,69 @@ public sealed class OpenAiBlockInsertionIntentInterpreterTests
             json, "Inserta diagonalmente");
         Assert.Equal(RelativeDirection.Unresolved, request.Placement.Direction);
     }
+    [Fact]
+    public void NullAttributes_AreOmittedInsteadOfAddedAsKeys()
+    {
+        string json = """
+        {"intent":"Insert","blockName":"BUTTON_STATION_A","quantity":1,
+         "attributes":[{"name":"BUTTONS","value":"2"},
+                       {"name":"FUNCTION","value":null},
+                       {"name":"INSTANCE_CODE","value":null},
+                       {"name":"PARENT_CODE","value":null}],
+         "placement":{"reference":"None","direction":"None",
+                      "referenceInstanceCode":null,"interBlockSpacingMm":null,
+                      "minimumClearanceMm":null,"unsupportedRequirements":[]}}
+        """;
+        BlockInsertionRequest request = OpenAiBlockInsertionIntentInterpreter.ParseResponse(
+            json, "Inserta una botonera BUTTON_STATION_A con BUTTONS=2.");
+        Assert.Single(request.Attributes);
+        Assert.Equal("2", request.Attributes["BUTTONS"]);
+        Assert.False(request.Attributes.ContainsKey("FUNCTION"));
+        Assert.False(request.Attributes.ContainsKey("PARENT_CODE"));
+        Assert.False(request.Attributes.ContainsKey("INSTANCE_CODE"));
+    }
+
+    [Fact]
+    public void RelativeDirectionWithoutReference_MarksReferenceAsUnresolved()
+    {
+        string json = ValidJson.Replace("\"SelectedEntity\"", "\"None\"");
+        BlockInsertionRequest request = OpenAiBlockInsertionIntentInterpreter.ParseResponse(
+            json, "Inserta un rack SC3 de 8000 mm y capacidad 15 a la derecha.");
+        Assert.Equal(RelativeDirection.Right, request.Placement.Direction);
+        Assert.Equal(PlacementReference.Unresolved, request.Placement.Reference);
+    }
+
+    [Fact]
+    public void QuantityOutsideDomainRange_IsStillAnInsertIntent()
+    {
+        string json = ValidJson.Replace("\"quantity\":2", "\"quantity\":8");
+        BlockInsertionRequest request = OpenAiBlockInsertionIntentInterpreter.ParseResponse(
+            json, "Inserta ocho racks SC2.");
+        Assert.Equal(CadInstructionKind.Insert, request.Kind);
+        Assert.Equal(8, request.Quantity);
+        // SEM-005 belongs to the deterministic validator, not this parser.
+    }
+
+    [Fact]
+    public void NullAndNonNullDuplicateAttribute_IsStillRejected()
+    {
+        string json = ValidJson.Replace(
+            "{\"name\":\"HEIGHT\",\"value\":\"12000\"}",
+            "{\"name\":\"HEIGHT\",\"value\":null},{\"name\":\"height\",\"value\":\"12000\"}");
+        Assert.Throws<InvalidOperationException>(() =>
+            OpenAiBlockInsertionIntentInterpreter.ParseResponse(json, "Inserta racks"));
+    }
+
+    [Fact]
+    public void GenuineUnmappedRequirements_AreStillPreserved()
+    {
+        string json = ValidJson.Replace("\"unsupportedRequirements\":[]",
+            "\"unsupportedRequirements\":[\"sin colisiones\",\"girado 45 grados\"]");
+        BlockInsertionRequest request = OpenAiBlockInsertionIntentInterpreter.ParseResponse(
+            json, "Inserta racks sin colisiones y girados 45 grados");
+        Assert.Equal(2, request.Placement.UnsupportedRequirements.Count);
+        Assert.Contains("sin colisiones", request.Placement.UnsupportedRequirements);
+        Assert.Contains("girado 45 grados", request.Placement.UnsupportedRequirements);
+    }
+
 }

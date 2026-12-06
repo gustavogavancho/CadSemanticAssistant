@@ -1,0 +1,786 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "CSA-NL-v1.3-A2",
+  "description": "40 casos etiquetados manualmente para evaluar SOLO interpretación de intención CAD. No valida geometría ni inserción. Los nombres fijos MODEL/TYPE se completan en .NET.",
+  "cases": [
+    {
+      "caseId": "NL-001",
+      "category": "simple",
+      "utterance": "Inserta dos racks SC2 de 12 metros de altura y capacidad 40.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 2,
+        "attributes": {
+          "HEIGHT": "12000",
+          "CAPACITY": "40"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-002",
+      "category": "simple",
+      "utterance": "Añade una estantería SC1 de 9 metros de alto y capacidad para 20 posiciones.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC1_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "9000",
+          "CAPACITY": "20"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-003",
+      "category": "simple",
+      "utterance": "Coloca tres estanterías SC3 de 10000 mm de altura y 25 posiciones.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC3_A",
+        "quantity": 3,
+        "attributes": {
+          "HEIGHT": "10000",
+          "CAPACITY": "25"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-004",
+      "category": "simple",
+      "utterance": "Inserta una máquina MX100.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MACHINE_A",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-005",
+      "category": "simple",
+      "utterance": "Inserta dos máquinas MX200.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MACHINE_B",
+        "quantity": 2,
+        "attributes": {},
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-006",
+      "category": "simple",
+      "utterance": "Añade una máquina MX300.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MACHINE_C",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-007",
+      "category": "simple",
+      "utterance": "Coloca una máquina MX400.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MACHINE_D",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-008",
+      "category": "complemento",
+      "utterance": "Inserta una baliza BEACON_A con COLOR=Red y MODE=Flash para la máquina MA-001.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Red",
+          "MODE": "Flash",
+          "PARENT_CODE": "MA-001"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-009",
+      "category": "complemento",
+      "utterance": "Inserta una botonera BUTTON_STATION_A con BUTTONS=2, FUNCTION=Reset y PARENT_CODE=MA-002.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BUTTON_STATION_A",
+        "quantity": 1,
+        "attributes": {
+          "BUTTONS": "2",
+          "FUNCTION": "Reset",
+          "PARENT_CODE": "MA-002"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-010",
+      "category": "simple",
+      "utterance": "Crea seis racks SC2 de 8000 mm de altura y capacidad 35.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 6,
+        "attributes": {
+          "HEIGHT": "8000",
+          "CAPACITY": "35"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-011",
+      "category": "incompleto",
+      "utterance": "Inserta dos racks SC2.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 2,
+        "attributes": {},
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-012",
+      "category": "incompleto",
+      "utterance": "Inserta un rack SC1 de 10 metros de altura.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC1_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "10000"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-013",
+      "category": "incompleto",
+      "utterance": "Añade un rack SC3 con capacidad para 30 posiciones.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC3_A",
+        "quantity": 1,
+        "attributes": {
+          "CAPACITY": "30"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-014",
+      "category": "incompleto",
+      "utterance": "Añade una baliza BEACON_A.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-015",
+      "category": "incompleto",
+      "utterance": "Inserta una botonera BUTTON_STATION_A con BUTTONS=2.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BUTTON_STATION_A",
+        "quantity": 1,
+        "attributes": {
+          "BUTTONS": "2"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-016",
+      "category": "modelo_desconocido",
+      "utterance": "Inserta dos racks SC9 de 12 metros de altura.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "SC9",
+        "quantity": 2,
+        "attributes": {
+          "HEIGHT": "12000"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-017",
+      "category": "modelo_desconocido",
+      "utterance": "Inserta una máquina MX999.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MX999",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-018",
+      "category": "cantidad_fuera_rango",
+      "utterance": "Inserta siete racks SC2 de altura 12 metros y capacidad 40.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 7,
+        "attributes": {
+          "HEIGHT": "12000",
+          "CAPACITY": "40"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-019",
+      "category": "cantidad_fuera_rango",
+      "utterance": "Inserta ocho máquinas MX100.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MACHINE_A",
+        "quantity": 8,
+        "attributes": {},
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-020",
+      "category": "espacial",
+      "utterance": "Inserta dos racks SC2 de 12 metros de altura y capacidad 40 a la derecha de esta máquina, separados 1,5 metros.",
+      "selectedEntityCount": 1,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 2,
+        "attributes": {
+          "HEIGHT": "12000",
+          "CAPACITY": "40"
+        },
+        "placement": {
+          "reference": "SelectedEntity",
+          "direction": "Right",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": 1500,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-021",
+      "category": "espacial",
+      "utterance": "Coloca un rack SC1 de 10 metros y capacidad 20 a la izquierda del bloque seleccionado.",
+      "selectedEntityCount": 1,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC1_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "10000",
+          "CAPACITY": "20"
+        },
+        "placement": {
+          "reference": "SelectedEntity",
+          "direction": "Left",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-022",
+      "category": "espacial",
+      "utterance": "Inserta dos racks SC3 de 9 metros de altura y capacidad 30 por encima de MA-001.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC3_A",
+        "quantity": 2,
+        "attributes": {
+          "HEIGHT": "9000",
+          "CAPACITY": "30"
+        },
+        "placement": {
+          "reference": "InstanceCode",
+          "direction": "Above",
+          "referenceInstanceCode": "MA-001",
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-023",
+      "category": "espacial",
+      "utterance": "Inserta una máquina MX100 por debajo del bloque MA-002.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MACHINE_A",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "InstanceCode",
+          "direction": "Below",
+          "referenceInstanceCode": "MA-002",
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-024",
+      "category": "espacial",
+      "utterance": "Inserta dos racks SC2 de 12000 mm de altura, capacidad 40, a la derecha de MA-001, separados 2000 mm.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 2,
+        "attributes": {
+          "HEIGHT": "12000",
+          "CAPACITY": "40"
+        },
+        "placement": {
+          "reference": "InstanceCode",
+          "direction": "Right",
+          "referenceInstanceCode": "MA-001",
+          "interBlockSpacingMm": 2000,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-025",
+      "category": "espacial",
+      "utterance": "Coloca un rack SC2 de 10 metros y capacidad 50 al lado de esta máquina, dejando 3 metros de holgura.",
+      "selectedEntityCount": 1,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "10000",
+          "CAPACITY": "50"
+        },
+        "placement": {
+          "reference": "SelectedEntity",
+          "direction": "Unresolved",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": 3000,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-026",
+      "category": "espacial_ambiguo",
+      "utterance": "Inserta un rack SC1 de 8 metros y capacidad 20 junto a una máquina MX100.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC1_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "8000",
+          "CAPACITY": "20"
+        },
+        "placement": {
+          "reference": "Unresolved",
+          "direction": "Unresolved",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-027",
+      "category": "espacial_ambiguo",
+      "utterance": "Inserta dos racks SC2 de 12 metros y capacidad 40 a la derecha de la máquina MX100.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 2,
+        "attributes": {
+          "HEIGHT": "12000",
+          "CAPACITY": "40"
+        },
+        "placement": {
+          "reference": "Unresolved",
+          "direction": "Right",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-028",
+      "category": "espacial_ambiguo",
+      "utterance": "Inserta un rack SC3 de 8000 mm y capacidad 15 a la derecha.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC3_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "8000",
+          "CAPACITY": "15"
+        },
+        "placement": {
+          "reference": "Unresolved",
+          "direction": "Right",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "NL-029",
+      "category": "restriccion_no_soportada",
+      "utterance": "Inserta un rack SC2 de 12 metros y capacidad 40 sin colisiones.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "12000",
+          "CAPACITY": "40"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 1
+        }
+      }
+    },
+    {
+      "caseId": "NL-030",
+      "category": "restriccion_no_soportada",
+      "utterance": "Coloca dos racks SC1 de 8 metros y capacidad 20 dentro de la zona de carga.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC1_A",
+        "quantity": 2,
+        "attributes": {
+          "HEIGHT": "8000",
+          "CAPACITY": "20"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 1
+        }
+      }
+    },
+    {
+      "caseId": "NL-031",
+      "category": "restriccion_no_soportada",
+      "utterance": "Inserta un rack SC2 de 12 metros y capacidad 40 alineado con la pared norte.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "12000",
+          "CAPACITY": "40"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 1
+        }
+      }
+    },
+    {
+      "caseId": "NL-032",
+      "category": "restriccion_no_soportada",
+      "utterance": "Inserta un rack SC2 de 12 metros y capacidad 40 girado 45 grados y sin colisiones.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "12000",
+          "CAPACITY": "40"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 2
+        }
+      }
+    },
+    {
+      "caseId": "NL-033",
+      "category": "clasificacion_query",
+      "utterance": "¿Cuántos racks SC2 hay en este plano?",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Query"
+      }
+    },
+    {
+      "caseId": "NL-034",
+      "category": "clasificacion_query",
+      "utterance": "Muestra las máquinas MX100 del dibujo.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Query"
+      }
+    },
+    {
+      "caseId": "NL-035",
+      "category": "clasificacion_query",
+      "utterance": "Busca los racks con altura mayor de 10000 mm.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Query"
+      }
+    },
+    {
+      "caseId": "NL-036",
+      "category": "clasificacion_query",
+      "utterance": "Selecciona las entidades que están cerca de MA-001.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Query"
+      }
+    },
+    {
+      "caseId": "NL-037",
+      "category": "clasificacion_unsupported",
+      "utterance": "Inserta un rack SC1 y una máquina MX100 a la vez.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Unsupported"
+      }
+    },
+    {
+      "caseId": "NL-038",
+      "category": "clasificacion_unsupported",
+      "utterance": "Coloca dos racks SC2 y tres racks SC3.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Unsupported"
+      }
+    },
+    {
+      "caseId": "NL-039",
+      "category": "clasificacion_unsupported",
+      "utterance": "Borra todas las máquinas del plano.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Unsupported"
+      }
+    },
+    {
+      "caseId": "NL-040",
+      "category": "clasificacion_unsupported",
+      "utterance": "Exporta el dibujo a PDF.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Unsupported"
+      }
+    }
+  ]
+}

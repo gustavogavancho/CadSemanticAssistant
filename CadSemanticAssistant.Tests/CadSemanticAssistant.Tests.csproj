@@ -26,6 +26,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="..\CadSemanticAssistant.NlBenchmarks\TestData\benchmark_nl.v1.json" Link="TestData\benchmark_nl.v1.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  
+  <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>
 

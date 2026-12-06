@@ -33,7 +33,15 @@ public sealed class OpenAiBlockInsertionIntentInterpreter : IBlockInsertionInten
         _effort = OpenAiNaturalLanguageQueryInterpreter.ParseReasoningEffort(reasoningEffort);
     }
 
+    // Existing AutoCAD command and other clients continue using this method unchanged.
     public async Task<BlockInsertionRequest> InterpretAsync(
+        string utterance,
+        InteractionContext context,
+        CancellationToken cancellationToken = default) =>
+        (await InterpretWithUsageAsync(utterance, context, cancellationToken)).Request;
+
+    /// <summary>Same interpretation with token counts for a reproducible benchmark.</summary>
+    public async Task<InsertionInterpretationWithUsage> InterpretWithUsageAsync(
         string utterance,
         InteractionContext context,
         CancellationToken cancellationToken = default)
@@ -42,7 +50,6 @@ public sealed class OpenAiBlockInsertionIntentInterpreter : IBlockInsertionInten
         {
             throw new ArgumentException("La instrucción no puede estar vacía.", nameof(utterance));
         }
-
         ArgumentNullException.ThrowIfNull(context);
 
         BlockCatalog catalog = _catalogProvider.GetCatalog();
@@ -73,8 +80,12 @@ public sealed class OpenAiBlockInsertionIntentInterpreter : IBlockInsertionInten
         {
             throw new InvalidOperationException("OpenAI devolvió una respuesta vacía.");
         }
-
-        return ParseResponse(json, utterance);
+        BlockInsertionRequest request = ParseResponse(json, utterance);
+        return new InsertionInterpretationWithUsage(
+            request,
+            completion.Usage?.InputTokenCount,
+            completion.Usage?.OutputTokenCount,
+            completion.Usage?.TotalTokenCount);
     }
 
     private ChatClient GetClient()
@@ -83,17 +94,14 @@ public sealed class OpenAiBlockInsertionIntentInterpreter : IBlockInsertionInten
         {
             return _client;
         }
-
         if (string.IsNullOrWhiteSpace(_apiKey))
         {
             throw new InvalidOperationException("OPENAI_API_KEY no está configurada.");
         }
-
         if (string.IsNullOrWhiteSpace(_model))
         {
             throw new InvalidOperationException("CSA_OPENAI_MODEL no está configurada.");
         }
-
         _client = new ChatClient(_model, _apiKey);
         return _client;
     }
@@ -106,14 +114,22 @@ public sealed class OpenAiBlockInsertionIntentInterpreter : IBlockInsertionInten
             Classify the instruction as Insert, Query, or Unsupported.
             If it is a query such as 'busca', 'cuenta', 'muestra', use Query;
             the existing query pipeline handles queries separately.
-            An Insert instruction in v1.3 may request ONE block model with quantity 1..6.
+            An Insert instruction can request ONE block model with ANY quantity,
+            including quantities outside the allowed domain range 1..6. Preserve
+            the user's requested quantity exactly, and classify the intent as
+            Insert even if the request would be rejected by SEM-005. The
+            deterministic validator (not you) enforces quantity limits.
             If multiple DIFFERENT models are requested in one utterance, classify
             as Unsupported. NEVER silently omit any requested model or requirement.
             Map the requested model to the EXACT catalog blockName; unknown models
             must preserve their requested name for the deterministic validator.
-            Attributes are explicitly stated user values ONLY. The application
-            supplies fixed MODEL/TYPE attributes and provisional INSTANCE_CODE.
-            Do NOT invent missing HEIGHT, CAPACITY, PARENT_CODE or other values.
+            Attributes are explicitly stated user values ONLY. Return an empty
+            attribute array when none were specified. Omit unspecified attributes
+            entirely: NEVER emit an attribute with a null value just because it
+            appears in the catalog. In particular, do NOT emit INSTANCE_CODE;
+            the application generates provisional identities, and supplies fixed
+            MODEL/TYPE attributes. Do NOT invent missing HEIGHT, CAPACITY,
+            PARENT_CODE, FUNCTION or other values.
             Convert user-specified dimensions for catalog numeric attributes to
             catalog units (e.g. 12 m -> 12000 mm). Store numbers as strings
             with invariant decimal point and no unit text.
@@ -124,9 +140,19 @@ public sealed class OpenAiBlockInsertionIntentInterpreter : IBlockInsertionInten
             SelectedEntity only when the utterance explicitly says selected/this.
             If it references 'MX100' as a model without uniquely identifying an
             instance, Reference=Unresolved, not InstanceCode.
-            Capture ALL other requested spatial requirements, such as inside a
-            specific area, along a wall, no collisions, rotations, etc., in
-            unsupportedRequirements as ORIGINAL short phrases. Never discard them.
+            If a relative direction is requested WITHOUT specifying the reference
+            object, use Reference=Unresolved (NOT None), e.g. 'a la derecha'
+            means Direction=Right, Reference=Unresolved. Reference=None means
+            no reference relationship was requested at all.
+            'Al lado de esta maquina' means Reference=SelectedEntity and
+            Direction=Unresolved: the side must be clarified. The 'al lado' phrase
+            is already represented by that unresolved relationship, so do not
+            list it again as an additional unsupported requirement.
+            Capture OTHER spatial requirements that are not already represented
+            by reference/direction/spacing/clearance, such as inside a specific
+            area, along a wall, no collisions, rotations, etc., in
+            unsupportedRequirements as ORIGINAL short phrases. Never discard
+            independent requirements; do not duplicate already captured ones.
             A generic 'sin colisiones' goes to unsupportedRequirements until v1.4.
             Fill every schema field, use null for unspecified numeric/string values.
             This output is NOT an insertion command or a geometry-verified plan.
@@ -154,19 +180,16 @@ public sealed class OpenAiBlockInsertionIntentInterpreter : IBlockInsertionInten
         {
             throw new InvalidOperationException("La salida estructurada no es válida.");
         }
-
         if (!Enum.TryParse(dto.Intent, ignoreCase: true, out CadInstructionKind kind) ||
             !Enum.IsDefined(kind))
         {
             throw new InvalidOperationException("Intención de IA no reconocida.");
         }
-
         if (!Enum.TryParse(dto.Placement.Reference, true, out PlacementReference reference) ||
             !Enum.IsDefined(reference))
         {
             reference = PlacementReference.Unresolved;
         }
-
         if (!Enum.TryParse(dto.Placement.Direction, true, out RelativeDirection direction) ||
             !Enum.IsDefined(direction))
         {
@@ -174,14 +197,26 @@ public sealed class OpenAiBlockInsertionIntentInterpreter : IBlockInsertionInten
         }
 
         Dictionary<string, string?> attributes = new(StringComparer.OrdinalIgnoreCase);
+        HashSet<string> seenAttributeNames = new(StringComparer.OrdinalIgnoreCase);
         foreach (AiAttributeDto attribute in dto.Attributes ?? [])
         {
-            if (string.IsNullOrWhiteSpace(attribute.Name) ||
-                !attributes.TryAdd(attribute.Name.Trim(), attribute.Value))
+            string name = attribute.Name?.Trim() ?? string.Empty;
+            if (string.IsNullOrWhiteSpace(name) || !seenAttributeNames.Add(name))
             {
-                // Reject ambiguous LLM payloads; no last-value-wins semantics.
+                // Reject duplicate names even if one of the values is null.
                 throw new InvalidOperationException("La IA devolvió atributos duplicados o sin nombre.");
             }
+            if (attribute.Value is not null)
+            {
+                // A missing user attribute is ABSENT, not a null-valued key.
+                // This leaves the deterministic validator to report SEM-002.
+                attributes.Add(name, attribute.Value);
+            }
+        }
+        if (reference == PlacementReference.None && direction != RelativeDirection.None)
+        {
+            // No silent loss of a relative direction without a reference object.
+            reference = PlacementReference.Unresolved;
         }
         return new BlockInsertionRequest
         {
