@@ -9,3 +9,4 @@ using CadSemanticAssistant.Plugin.Commands;
 [assembly: CommandClass(typeof(TestDataCommands))]
 [assembly: CommandClass(typeof(InsertionInterpretationCommands))]
 [assembly: CommandClass(typeof(GeometrySnapshotCommands))]
+[assembly: CommandClass(typeof(GeometryPlanningCommands))]
