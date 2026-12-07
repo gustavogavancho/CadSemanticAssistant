@@ -8,3 +8,4 @@ using CadSemanticAssistant.Plugin.Commands;
 [assembly: CommandClass(typeof(BlockCatalogCommands))]
 [assembly: CommandClass(typeof(TestDataCommands))]
 [assembly: CommandClass(typeof(InsertionInterpretationCommands))]
+[assembly: CommandClass(typeof(GeometrySnapshotCommands))]
