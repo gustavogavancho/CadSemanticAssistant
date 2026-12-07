@@ -1,0 +1,767 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "CSA-REPAIR-v1.5-A2",
+  "geometryDatasetId": "CSA-GEO-v1.4-A3",
+  "cases": [
+    {
+      "caseId": "REP-001",
+      "sourceCaseId": "GEO-001",
+      "category": "relative",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-002",
+      "sourceCaseId": "GEO-002",
+      "category": "relative",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-003",
+      "sourceCaseId": "GEO-003",
+      "category": "relative",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-004",
+      "sourceCaseId": "GEO-004",
+      "category": "relative",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-005",
+      "sourceCaseId": "GEO-005",
+      "category": "relative",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-006",
+      "sourceCaseId": "GEO-006",
+      "category": "relative",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-007",
+      "sourceCaseId": "GEO-007",
+      "category": "relative",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-008",
+      "sourceCaseId": "GEO-008",
+      "category": "relative",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-009",
+      "sourceCaseId": "GEO-009",
+      "category": "relative",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-010",
+      "sourceCaseId": "GEO-010",
+      "category": "rotation",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-011",
+      "sourceCaseId": "GEO-011",
+      "category": "relative",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-012",
+      "sourceCaseId": "GEO-012",
+      "category": "batch",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-013",
+      "sourceCaseId": "GEO-013",
+      "category": "batch",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-014",
+      "sourceCaseId": "GEO-014",
+      "category": "relative",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-015",
+      "sourceCaseId": "GEO-015",
+      "category": "relative",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-016",
+      "sourceCaseId": "GEO-016",
+      "category": "relative",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-017",
+      "sourceCaseId": "GEO-017",
+      "category": "clearance",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-018",
+      "sourceCaseId": "GEO-018",
+      "category": "clearance",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-019",
+      "sourceCaseId": "GEO-019",
+      "category": "absolute",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-020",
+      "sourceCaseId": "GEO-020",
+      "category": "absolute",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-021",
+      "sourceCaseId": "GEO-021",
+      "category": "absolute",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-022",
+      "sourceCaseId": "GEO-022",
+      "category": "absolute",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-023",
+      "sourceCaseId": "GEO-023",
+      "category": "absolute",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-024",
+      "sourceCaseId": "GEO-024",
+      "category": "collision",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Conflicted",
+        "status": "AlternativesFound",
+        "issueCode": "ALT-100",
+        "minAlternatives": 1,
+        "maxAlternatives": 3,
+        "minFirstDisplacementMm": 1500,
+        "maxFirstDisplacementMm": 1500
+      }
+    },
+    {
+      "caseId": "REP-025",
+      "sourceCaseId": "GEO-025",
+      "category": "collision",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Conflicted",
+        "status": "AlternativesFound",
+        "issueCode": "ALT-100",
+        "minAlternatives": 1,
+        "maxAlternatives": 3,
+        "minFirstDisplacementMm": 1500,
+        "maxFirstDisplacementMm": 5000
+      }
+    },
+    {
+      "caseId": "REP-026",
+      "sourceCaseId": "GEO-026",
+      "category": "collision",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Conflicted",
+        "status": "NonRepairableGroupConflict",
+        "issueCode": "ALT-002",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-027",
+      "sourceCaseId": "GEO-027",
+      "category": "collision",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Conflicted",
+        "status": "NonRepairableGroupConflict",
+        "issueCode": "ALT-002",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-028",
+      "sourceCaseId": "GEO-028",
+      "category": "collision",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Conflicted",
+        "status": "FixedAbsoluteOrigin",
+        "issueCode": "ALT-003",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-029",
+      "sourceCaseId": "GEO-029",
+      "category": "clearance",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-030",
+      "sourceCaseId": "GEO-030",
+      "category": "collision",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Conflicted",
+        "status": "FixedAbsoluteOrigin",
+        "issueCode": "ALT-003",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-031",
+      "sourceCaseId": "GEO-031",
+      "category": "existing_policy",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-032",
+      "sourceCaseId": "GEO-032",
+      "category": "clarification",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "NeedsClarification",
+        "status": "NeedsClarification",
+        "issueCode": "ALT-004",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-033",
+      "sourceCaseId": "GEO-033",
+      "category": "clarification",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "NeedsClarification",
+        "status": "NeedsClarification",
+        "issueCode": "ALT-004",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-034",
+      "sourceCaseId": "GEO-034",
+      "category": "clarification",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "NeedsClarification",
+        "status": "NeedsClarification",
+        "issueCode": "ALT-004",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-035",
+      "sourceCaseId": "GEO-035",
+      "category": "clarification",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "NeedsClarification",
+        "status": "NeedsClarification",
+        "issueCode": "ALT-004",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-036",
+      "sourceCaseId": "GEO-036",
+      "category": "clarification",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "NeedsClarification",
+        "status": "NeedsClarification",
+        "issueCode": "ALT-004",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-037",
+      "sourceCaseId": "GEO-037",
+      "category": "clarification",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "NeedsClarification",
+        "status": "NeedsClarification",
+        "issueCode": "ALT-004",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-038",
+      "sourceCaseId": "GEO-038",
+      "category": "clarification",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "NeedsClarification",
+        "status": "NeedsClarification",
+        "issueCode": "ALT-004",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-039",
+      "sourceCaseId": "GEO-039",
+      "category": "clarification",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "NeedsClarification",
+        "status": "NeedsClarification",
+        "issueCode": "ALT-004",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-040",
+      "sourceCaseId": "GEO-040",
+      "category": "clarification",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "NeedsClarification",
+        "status": "NeedsClarification",
+        "issueCode": "ALT-004",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-041",
+      "sourceCaseId": "GEO-041",
+      "category": "clarification",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "NeedsClarification",
+        "status": "NeedsClarification",
+        "issueCode": "ALT-004",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-042",
+      "sourceCaseId": "GEO-042",
+      "category": "invalid",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "InvalidInput",
+        "status": "InvalidInput",
+        "issueCode": "ALT-005",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-043",
+      "sourceCaseId": "GEO-043",
+      "category": "invalid",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "InvalidInput",
+        "status": "InvalidInput",
+        "issueCode": "ALT-005",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-044",
+      "sourceCaseId": "GEO-044",
+      "category": "invalid",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "InvalidInput",
+        "status": "InvalidInput",
+        "issueCode": "ALT-005",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-045",
+      "sourceCaseId": "GEO-045",
+      "category": "invalid",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "InvalidInput",
+        "status": "InvalidInput",
+        "issueCode": "ALT-005",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-046",
+      "sourceCaseId": "GEO-046",
+      "category": "invalid",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "InvalidInput",
+        "status": "InvalidInput",
+        "issueCode": "ALT-005",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-047",
+      "sourceCaseId": "GEO-047",
+      "category": "clarification",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "NeedsClarification",
+        "status": "NeedsClarification",
+        "issueCode": "ALT-004",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-048",
+      "sourceCaseId": "GEO-048",
+      "category": "clearance",
+      "primary": true,
+      "expected": {
+        "baselineStatus": "Planned",
+        "status": "AlreadyFeasible",
+        "issueCode": "ALT-000",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-049",
+      "sourceCaseId": "GEO-024",
+      "category": "search_limited",
+      "primary": false,
+      "options": {
+        "maximumDisplacementMm": 500
+      },
+      "expected": {
+        "baselineStatus": "Conflicted",
+        "status": "NoFeasibleAlternative",
+        "issueCode": "ALT-001",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-050",
+      "sourceCaseId": "GEO-024",
+      "category": "search_found",
+      "primary": false,
+      "options": {
+        "maximumDisplacementMm": 2500
+      },
+      "expected": {
+        "baselineStatus": "Conflicted",
+        "status": "AlternativesFound",
+        "issueCode": "ALT-100",
+        "minAlternatives": 1,
+        "maxAlternatives": 3,
+        "minFirstDisplacementMm": 1500,
+        "maxFirstDisplacementMm": 1500
+      }
+    },
+    {
+      "caseId": "REP-051",
+      "sourceCaseId": "GEO-024",
+      "category": "radius_zero",
+      "primary": false,
+      "options": {
+        "maximumDisplacementMm": 0
+      },
+      "expected": {
+        "baselineStatus": "Conflicted",
+        "status": "NoFeasibleAlternative",
+        "issueCode": "ALT-001",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-052",
+      "sourceCaseId": "GEO-025",
+      "category": "radius_zero",
+      "primary": false,
+      "options": {
+        "maximumDisplacementMm": 0
+      },
+      "expected": {
+        "baselineStatus": "Conflicted",
+        "status": "NoFeasibleAlternative",
+        "issueCode": "ALT-001",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-053",
+      "sourceCaseId": "GEO-025",
+      "category": "search_found",
+      "primary": false,
+      "options": {
+        "maximumDisplacementMm": 3000
+      },
+      "expected": {
+        "baselineStatus": "Conflicted",
+        "status": "AlternativesFound",
+        "issueCode": "ALT-100",
+        "minAlternatives": 1,
+        "maxAlternatives": 3,
+        "minFirstDisplacementMm": 1500,
+        "maxFirstDisplacementMm": 3000
+      }
+    },
+    {
+      "caseId": "REP-054",
+      "sourceCaseId": "GEO-024",
+      "category": "budget_limited",
+      "primary": false,
+      "options": {
+        "maximumCandidatesToInspect": 2
+      },
+      "expected": {
+        "baselineStatus": "Conflicted",
+        "status": "NoFeasibleAlternative",
+        "issueCode": "ALT-001",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-055",
+      "sourceCaseId": "GEO-026",
+      "category": "internal_conflict",
+      "primary": false,
+      "options": {
+        "gridStepMm": 250
+      },
+      "expected": {
+        "baselineStatus": "Conflicted",
+        "status": "NonRepairableGroupConflict",
+        "issueCode": "ALT-002",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    },
+    {
+      "caseId": "REP-056",
+      "sourceCaseId": "GEO-028",
+      "category": "fixed_anchor",
+      "primary": false,
+      "options": {
+        "gridStepMm": 250
+      },
+      "expected": {
+        "baselineStatus": "Conflicted",
+        "status": "FixedAbsoluteOrigin",
+        "issueCode": "ALT-003",
+        "minAlternatives": 0,
+        "maxAlternatives": 0
+      }
+    }
+  ]
+}
