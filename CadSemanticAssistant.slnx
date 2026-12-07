@@ -20,7 +20,6 @@
       <File Path="Directory.Build.props" />
   </Folder>
   <Folder Name="/scripts/">
-    <File Path="C:/Users/gusta/Downloads/CadSemanticAssistant_v1.5_Actividad2_BenchmarkAlternativas/CadSemanticAssistant.Application/Benchmarks/GeometryRepairBenchmark.cs" />
     <File Path="scripts/Run-GeometryBenchmark.ps1" />
     <File Path="scripts/Run-NlBenchmark.ps1" />
     <File Path="scripts/Run-SemanticBenchmark.ps1" />
