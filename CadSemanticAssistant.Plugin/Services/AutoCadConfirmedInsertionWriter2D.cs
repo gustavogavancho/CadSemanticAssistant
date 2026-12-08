@@ -34,13 +34,20 @@ public sealed class AutoCadConfirmedInsertionWriter2D
         InteractiveConstraintResolutionSession selectedSession,
         IReadOnlyDictionary<string, IReadOnlyDictionary<string, string?>> attributesByProposalKey,
         string catalogPath,
-        byte[] reviewedCatalogSha256)
+        byte[] reviewedCatalogSha256, CadE2EProbeMode2D probeMode = CadE2EProbeMode2D.None)
     {
         ArgumentNullException.ThrowIfNull(document);
         ArgumentNullException.ThrowIfNull(originalSnapshot);
         ArgumentNullException.ThrowIfNull(selectedSession);
         ArgumentNullException.ThrowIfNull(attributesByProposalKey);
         ArgumentNullException.ThrowIfNull(reviewedCatalogSha256);
+
+        // E2E fault injection is never permitted on ordinary drawings.
+        if (probeMode != CadE2EProbeMode2D.None &&
+            !CadE2EProbePolicy2D.IsEligibleCopy(document.Name))
+        {
+            return Failed("E2E-001", "E2E probe requires a dedicated CadSemanticAssistant-Test-E2E-*.dwg COPY.");
+        }
 
         // The confirmation prompt has already occurred. No prompts may take place
         // under this lock, and no separate read transaction is used after approval.
@@ -54,6 +61,30 @@ public sealed class AutoCadConfirmedInsertionWriter2D
         }
 
         JsonBlockCatalogProvider catalog = new(catalogPath); // fresh instance, not a stale cached catalog
+        // E2E-STALE: simulate a newly inserted obstacle AFTER user approval,
+        // but INSIDE the uncommitted transaction. The gate must reject the
+        // changed drawing; disposing the transaction discards the obstacle.
+        if (probeMode == CadE2EProbeMode2D.StaleObstacle)
+        {
+            BlockTable testTable = (BlockTable)transaction.GetObject(
+                document.Database.BlockTableId, OpenMode.ForRead);
+            BlockTableRecord testSpace = (BlockTableRecord)transaction.GetObject(
+                testTable[BlockTableRecord.ModelSpace], OpenMode.ForWrite);
+            CadGeometryBlockContext2D? first = originalSnapshot.Blocks.FirstOrDefault();
+            if (first is null || !testTable.Has(first.Placement.BlockName))
+            {
+                return Failed("E2E-002", "No existing block definition for controlled stale-context probe.");
+            }
+            // Deliberately duplicate a catalog block, so the complete recapture
+            // is still modelable but no longer matches the original snapshot.
+            BlockReference transientObstacle = new(
+                new Point3d(first.Placement.Pose.OriginMm.XMm,
+                    first.Placement.Pose.OriginMm.YMm, 0),
+                testTable[first.Placement.BlockName]);
+            testSpace.AppendEntity(transientObstacle);
+            transaction.AddNewlyCreatedDBObject(transientObstacle, true);
+        }
+
         AutoCadGeometryContextReader2D reader = new();
         CapturedCadDrawing2D freshCapture = reader.CaptureForTransactionalRecheck(
             document, transaction, originalSnapshot.SelectedExistingKeys);
@@ -64,7 +95,14 @@ public sealed class AutoCadConfirmedInsertionWriter2D
             originalSnapshot, fresh, selectedSession, attributesByProposalKey, true);
         if (!gate.CanCommit)
         {
-            return Failed(gate.Code, gate.Explanation);
+            string context = probeMode == CadE2EProbeMode2D.StaleObstacle
+                ? " [E2E: transient obstacle was NOT committed.]" : string.Empty;
+            return Failed(gate.Code, gate.Explanation + context);
+        }
+        if (probeMode == CadE2EProbeMode2D.StaleObstacle)
+        {
+            // Fail closed even if the gate is accidentally weakened later.
+            return Failed("E2E-003", "ERROR: stale probe was unexpectedly authorized. No commit.");
         }
 
         Database database = document.Database;
@@ -172,6 +210,17 @@ public sealed class AutoCadConfirmedInsertionWriter2D
                 transaction.AddNewlyCreatedDBObject(instanceAttribute, true);
             }
             inserted.Add(reference.Handle.ToString());
+            if (CadE2EProbePolicy2D.AbortAfterAppend(probeMode, inserted.Count))
+            {
+                // This executes AFTER BlockReference and AttributeReferences are
+                // appended, BEFORE transaction.Commit(). Disposal rolls all back.
+                return Failed("E2E-ROLLBACK", $"Injected failure after {inserted.Count} of " +
+                    $"{gate.Proposed.Count} block(s). Transaction not committed; verify snapshot.");
+            }
+        }
+        if (probeMode != CadE2EProbeMode2D.None)
+        {
+            return Failed("E2E-004", "E2E probe never commits; expected fault was not reached.");
         }
 
         // Only this line makes DWG changes durable. Failure before commit leaves

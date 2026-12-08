@@ -27,7 +27,15 @@ namespace CadSemanticAssistant.Plugin.Commands;
 public sealed class GeometryConfirmedInsertionCommands
 {
     [CommandMethod("CSA_INSERT_GEOMETRY", CommandFlags.Modal | CommandFlags.UsePickSet)]
-    public void InsertGeometryWithConfirmation()
+    public void InsertGeometryWithConfirmation() => Run(CadE2EProbeMode2D.None);
+
+    [CommandMethod("CSA_E2E_STALE", CommandFlags.Modal | CommandFlags.UsePickSet)]
+    public void VerifyStaleDrawing() => Run(CadE2EProbeMode2D.StaleObstacle);
+
+    [CommandMethod("CSA_E2E_ROLLBACK", CommandFlags.Modal | CommandFlags.UsePickSet)]
+    public void VerifyAtomicRollback() => Run(CadE2EProbeMode2D.AbortAfterFirstAppend);
+
+    private static void Run(CadE2EProbeMode2D probeMode)
     {
         Document? document = AcadApplication.DocumentManager.MdiActiveDocument;
         if (document is null)
@@ -35,6 +43,18 @@ public sealed class GeometryConfirmedInsertionCommands
             return;
         }
         Editor editor = document.Editor;
+        if (probeMode != CadE2EProbeMode2D.None &&
+            !CadE2EProbePolicy2D.IsEligibleCopy(document.Name))
+        {
+            editor.WriteMessage("\nBLOCKED: E2E fault injection requires " +
+                "CadSemanticAssistant-Test-E2E-*.dwg. Create a fresh COPY first.\n");
+            return;
+        }
+        if (probeMode != CadE2EProbeMode2D.None)
+        {
+            editor.WriteMessage($"\nE2E TEST MODE: {probeMode}. " +
+                "Any created entities will be rolled back. DO NOT use on production files.\n");
+        }
         // First real-write milestone is intentionally restricted to a named COPY.
         // CSA_PLAN_GEOMETRY remains available without this restriction.
         if (!Path.GetFileNameWithoutExtension(document.Name).StartsWith(
@@ -102,6 +122,11 @@ public sealed class GeometryConfirmedInsertionCommands
             });
             if (quantity.Status != PromptStatus.OK || quantity.Value is < 1 or > 20)
             {
+                return;
+            }
+            if (probeMode == CadE2EProbeMode2D.AbortAfterFirstAppend && quantity.Value < 2)
+            {
+                editor.WriteMessage("\nE2E-ROLLBACK requires quantity >= 2 to prove no partial batch persists.\n");
                 return;
             }
             PromptDoubleResult referenceGap = AskDouble(editor, "\nGap to reference (mm) <500>: ", 500);
@@ -216,8 +241,16 @@ public sealed class GeometryConfirmedInsertionCommands
                     $"({Fmt(proposed.Pose.OriginMm.XMm)}, {Fmt(proposed.Pose.OriginMm.YMm)}) " +
                     $"Attributes: {string.Join(", ", values.Select(v => v.Key + "=" + v.Value))}");
             }
-            editor.WriteMessage("\nThis operation WILL WRITE new catalog blocks to the CURRENT DWG. " +
-                "The entire drawing will be recaptured and validated in a single transaction.");
+            if (probeMode == CadE2EProbeMode2D.None)
+            {
+                editor.WriteMessage("\nThis operation WILL WRITE new catalog blocks to the CURRENT DWG. " +
+                    "The entire drawing will be recaptured and validated in a single transaction.");
+            }
+            else
+            {
+                editor.WriteMessage("\nE2E CONTROLLED TEST: the transaction MUST abort. " +
+                    "A committed block indicates TEST FAILURE. Check counts afterwards.");
+            }
             PromptResult confirmation = editor.GetString(new PromptStringOptions(
                 "\nType CONFIRM to insert, anything else to cancel: ") { AllowSpaces = false });
             if (confirmation.Status != PromptStatus.OK ||
@@ -229,7 +262,7 @@ public sealed class GeometryConfirmedInsertionCommands
 
             // No prompts during the lock+transaction. The writer is the sole commit boundary.
             CadAutoCadInsertResult2D result = new AutoCadConfirmedInsertionWriter2D().Commit(
-                document, snapshot, selected, attributes, catalogPath, catalogHash);
+                document, snapshot, selected, attributes, catalogPath, catalogHash, probeMode);
             editor.WriteMessage($"\nCSA_INSERT_GEOMETRY: [{result.Code}] {result.Message}");
             if (result.Committed)
             {
@@ -239,6 +272,11 @@ public sealed class GeometryConfirmedInsertionCommands
             else
             {
                 editor.WriteMessage("\nNo insertions were committed.\n");
+                if (probeMode != CadE2EProbeMode2D.None)
+                {
+                    editor.WriteMessage("\nE2E: execute CSA_CAPTURE_GEOMETRY now and " +
+                        "compare the number of blocks and handles with the baseline.\n");
+                }
             }
         }
         catch (System.Exception exception)
