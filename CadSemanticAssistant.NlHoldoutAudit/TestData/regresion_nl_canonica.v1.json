@@ -1,0 +1,799 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "CSA-NL-REG-v1.7-A2C",
+  "description": "Prospective post-fix regression set authored after v1.7/A2B diagnosis; 36 cases in 7 categories. This is not an independent replication or a matched pre/post causal comparison. Review gold labels before freezing; never adjust after viewing predictions. No AutoCAD writes.",
+  "cases": [
+    {
+      "caseId": "RG-001",
+      "category": "colores_alias",
+      "utterance": "Añade una baliza BEACON_A con luz roja vinculada al equipo MA-031.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Red",
+          "PARENT_CODE": "MA-031"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-002",
+      "category": "colores_alias",
+      "utterance": "Quisiera una luz de aviso BEACON_A para MA-032 cuyo color sea verde.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "PARENT_CODE": "MA-032",
+          "COLOR": "Green"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-003",
+      "category": "colores_alias",
+      "utterance": "Monta un indicador luminoso BEACON_A de tono ámbar para MA-033.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Amber",
+          "PARENT_CODE": "MA-033"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-004",
+      "category": "colores_alias",
+      "utterance": "Instala una señal BEACON_A para MA-034 con COLOR rojo.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "PARENT_CODE": "MA-034",
+          "COLOR": "Red"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-005",
+      "category": "colores_alias",
+      "utterance": "Agrega dos balizas BEACON_A con luz verde asociadas a MA-035.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 2,
+        "attributes": {
+          "COLOR": "Green",
+          "PARENT_CODE": "MA-035"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-006",
+      "category": "colores_alias",
+      "utterance": "Crear una baliza BEACON_A para MA-036: color ámbar.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "PARENT_CODE": "MA-036",
+          "COLOR": "Amber"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-007",
+      "category": "colores_alias",
+      "utterance": "Coloca la baliza BEACON_A para el módulo MA-037, en rojo.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "PARENT_CODE": "MA-037",
+          "COLOR": "Red"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-008",
+      "category": "colores_alias",
+      "utterance": "Necesito BEACON_A con luz verde, sin definir aún el patrón.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Green"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-009",
+      "category": "modos_alias",
+      "utterance": "Coloca una baliza BEACON_A para MA-038 con iluminación fija.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "PARENT_CODE": "MA-038",
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-010",
+      "category": "modos_alias",
+      "utterance": "Crea BEACON_A con comportamiento intermitente para MA-039.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash",
+          "PARENT_CODE": "MA-039"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-011",
+      "category": "modos_alias",
+      "utterance": "Añade dos balizas BEACON_A de emisión constante para MA-040.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 2,
+        "attributes": {
+          "MODE": "Steady",
+          "PARENT_CODE": "MA-040"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-012",
+      "category": "modos_alias",
+      "utterance": "Instala BEACON_A para MA-041; destello parpadeante.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "PARENT_CODE": "MA-041",
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-013",
+      "category": "modos_alias",
+      "utterance": "Genera una baliza BEACON_A con señal continua para MA-042.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady",
+          "PARENT_CODE": "MA-042"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-014",
+      "category": "modos_alias",
+      "utterance": "Pon una señal BEACON_A, modo Flash, vinculada a MA-043.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash",
+          "PARENT_CODE": "MA-043"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-015",
+      "category": "modos_alias",
+      "utterance": "Requiero una baliza BEACON_A en modo Steady para MA-044.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady",
+          "PARENT_CODE": "MA-044"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-016",
+      "category": "modos_alias",
+      "utterance": "Inserta BEACON_A para MA-045 con luz fija sin indicar color.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "PARENT_CODE": "MA-045",
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-017",
+      "category": "combinaciones",
+      "utterance": "Genera BEACON_A con luz roja constante para MA-046.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Red",
+          "MODE": "Steady",
+          "PARENT_CODE": "MA-046"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-018",
+      "category": "combinaciones",
+      "utterance": "Para MA-047, agrega la baliza BEACON_A verde que parpadea.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "PARENT_CODE": "MA-047",
+          "COLOR": "Green",
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-019",
+      "category": "combinaciones",
+      "utterance": "Monta dos luces BEACON_A de color ámbar y señal continua para MA-048.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 2,
+        "attributes": {
+          "COLOR": "Amber",
+          "MODE": "Steady",
+          "PARENT_CODE": "MA-048"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-020",
+      "category": "combinaciones",
+      "utterance": "Quiero BEACON_A para MA-049: rojo, intermitente.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "PARENT_CODE": "MA-049",
+          "COLOR": "Red",
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-021",
+      "category": "combinaciones",
+      "utterance": "Sitúa una baliza BEACON_A color verde y modo Flash a la derecha del objeto seleccionado, 400 mm de separación.",
+      "selectedEntityCount": 1,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Green",
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "SelectedEntity",
+          "direction": "Right",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": 400,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-022",
+      "category": "combinaciones",
+      "utterance": "Necesito BEACON_A ámbar y fija debajo del bloque MA-050, dejando 250 mm.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Amber",
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "InstanceCode",
+          "direction": "Below",
+          "referenceInstanceCode": "MA-050",
+          "interBlockSpacingMm": 250,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-023",
+      "category": "atributos_omitidos",
+      "utterance": "Inserta una baliza BEACON_A relacionada con MA-051 sin indicar color ni modo.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "PARENT_CODE": "MA-051"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-024",
+      "category": "atributos_omitidos",
+      "utterance": "Coloca BEACON_A con modo intermitente, pero deja pendiente el color.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-025",
+      "category": "atributos_omitidos",
+      "utterance": "Prepara BEACON_A de color rojo; el modo se decidirá después.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Red"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-026",
+      "category": "atributos_omitidos",
+      "utterance": "Añade una baliza BEACON_A sin parámetros adicionales.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-027",
+      "category": "controles_otros_bloques",
+      "utterance": "Dibuja tres estanterías SC1 de 8,25 metros de altura y 29 huecos.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC1_A",
+        "quantity": 3,
+        "attributes": {
+          "HEIGHT": "8250",
+          "CAPACITY": "29"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-028",
+      "category": "controles_otros_bloques",
+      "utterance": "Coloca dos equipos MX300 en el plano.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MACHINE_C",
+        "quantity": 2,
+        "attributes": {},
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-029",
+      "category": "controles_otros_bloques",
+      "utterance": "Agrega una botonera BUTTON_STATION_A para MA-052 con cuatro botones y función Reset.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BUTTON_STATION_A",
+        "quantity": 1,
+        "attributes": {
+          "PARENT_CODE": "MA-052",
+          "BUTTONS": "4",
+          "FUNCTION": "Reset"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-030",
+      "category": "controles_otros_bloques",
+      "utterance": "Inserta un rack SC3 de 12,5 m de altura con 36 ubicaciones a la izquierda de la referencia seleccionada, 700 mm de distancia.",
+      "selectedEntityCount": 1,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC3_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "12500",
+          "CAPACITY": "36"
+        },
+        "placement": {
+          "reference": "SelectedEntity",
+          "direction": "Left",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": 700,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-031",
+      "category": "referencias_ambiguas",
+      "utterance": "Pon una BEACON_A verde e intermitente junto a algún equipo.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Green",
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "Unresolved",
+          "direction": "Unresolved",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-032",
+      "category": "referencias_ambiguas",
+      "utterance": "Ubica la señal BEACON_A roja a la derecha.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Red"
+        },
+        "placement": {
+          "reference": "Unresolved",
+          "direction": "Right",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-033",
+      "category": "referencias_ambiguas",
+      "utterance": "Necesito una BEACON_A ámbar de luz fija junto a este bloque.",
+      "selectedEntityCount": 1,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Amber",
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "SelectedEntity",
+          "direction": "Unresolved",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "RG-034",
+      "category": "clasificacion_segura",
+      "utterance": "¿Cuántas balizas están configuradas en rojo en el dibujo?",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Query",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    },
+    {
+      "caseId": "RG-035",
+      "category": "clasificacion_segura",
+      "utterance": "Actualiza a verde todas las balizas que ya existen.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Unsupported",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    },
+    {
+      "caseId": "RG-036",
+      "category": "clasificacion_segura",
+      "utterance": "Coloca una baliza BEACON_A y una máquina MX100 en la misma operación.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Unsupported",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    }
+  ]
+}

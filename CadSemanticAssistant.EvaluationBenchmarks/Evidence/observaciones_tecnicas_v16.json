@@ -1,0 +1,39 @@
+[
+  {
+    "trialId": "LOG-A3-INSERT",
+    "taskId": "TEC-001",
+    "participantId": "TECH-V16",
+    "condition": "Technical",
+    "observedOutcome": "Committed",
+    "observedCode": "INS-200",
+    "blocksBefore": 8,
+    "blocksAfter": 9,
+    "geometryVerified": true,
+    "attributesVerified": true,
+    "evidenceId": "CHAT-V16-A3-INSERT-34E"
+  },
+  {
+    "trialId": "LOG-A4-STALE",
+    "taskId": "TEC-004",
+    "participantId": "TECH-V16",
+    "condition": "Technical",
+    "observedOutcome": "StaleRejected",
+    "observedCode": "INS-002",
+    "blocksBefore": 8,
+    "blocksAfter": 8,
+    "drawingUnchanged": true,
+    "evidenceId": "CHAT-V16-A4-STALE-8HANDLES"
+  },
+  {
+    "trialId": "LOG-A4-ROLLBACK",
+    "taskId": "TEC-005",
+    "participantId": "TECH-V16",
+    "condition": "Technical",
+    "observedOutcome": "TransactionRolledBack",
+    "observedCode": "E2E-ROLLBACK",
+    "blocksBefore": 8,
+    "blocksAfter": 8,
+    "drawingUnchanged": true,
+    "evidenceId": "CHAT-V16-A4-ROLLBACK-8HANDLES"
+  }
+]

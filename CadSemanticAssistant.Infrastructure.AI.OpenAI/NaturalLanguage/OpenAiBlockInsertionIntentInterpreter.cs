@@ -81,6 +81,7 @@ public sealed class OpenAiBlockInsertionIntentInterpreter : IBlockInsertionInten
             throw new InvalidOperationException("OpenAI devolvió una respuesta vacía.");
         }
         BlockInsertionRequest request = ParseResponse(json, utterance);
+        request = CatalogAttributeValueCanonicalizer.Normalize(request, catalog).Request;
         return new InsertionInterpretationWithUsage(
             request,
             completion.Usage?.InputTokenCount,

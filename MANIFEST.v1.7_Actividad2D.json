@@ -1,0 +1,40 @@
+{
+  "activity": "v1.7/A2D",
+  "kind": "incremental-safe-install",
+  "replaces_at_install": [
+    "CadSemanticAssistant.Infrastructure.AI.OpenAI/NaturalLanguage/CatalogAttributeValueCanonicalizer.cs"
+  ],
+  "expectedPriorNormalizerSha256": "d8e348f474029908c9cc52c74d09854d19ed6e06ebba0f50f3ec45a162eace06",
+  "newNormalizerSha256": "77365b402c2f4996df3543bd3ca31feaca0f3b2a7fdb518adf2ee4fe6d4a4b7d",
+  "preservedDatasets": [
+    "CSA-NL-HO-v1.7-A2",
+    "CSA-NL-REG-v1.7-A2C"
+  ],
+  "files": [
+    {
+      "path": "LEEME_v1.7_Actividad2D.md",
+      "bytes": 4213,
+      "sha256": "ed48006b45f4ff6820ad497eab11da52f51ff92d18f1554918f2c40a853c672b"
+    },
+    {
+      "path": "patch_payload/CatalogAttributeValueCanonicalizer.cs",
+      "bytes": 9634,
+      "sha256": "77365b402c2f4996df3543bd3ca31feaca0f3b2a7fdb518adf2ee4fe6d4a4b7d"
+    },
+    {
+      "path": "scripts/Apply-NlCanonicalizationA2D.ps1",
+      "bytes": 2255,
+      "sha256": "65a5c1cbf697faf781ed60fe799ab51d7decb505c6e27ada7b1ab9f9d44465ba"
+    },
+    {
+      "path": "CadSemanticAssistant.Tests/NaturalLanguage/CatalogAttributeValueCanonicalizerA2DTests.cs",
+      "bytes": 10189,
+      "sha256": "c912c46db7c1e4fd12d9c9e570589de2b0e88af0b7346f253a574e3fdb7e9d22"
+    },
+    {
+      "path": "docs/evaluacion/ANALISIS_A2D_ERRORES_MODE_Y_COLOR.md",
+      "bytes": 1921,
+      "sha256": "b6359a18270f8524972d769ea14a8ce99c1cc9a75e04f923c10e51e7ed3e84d5"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "CSA-EVAL-v1.7-A1",
+  "tasks": [
+    {
+      "id": "TEC-001",
+      "kind": "Technical",
+      "category": "insercion-positiva",
+      "expectedOutcome": "Committed",
+      "expectedBlockDelta": 1,
+      "expectedCode": "INS-200"
+    },
+    {
+      "id": "TEC-002",
+      "kind": "Technical",
+      "category": "opcion-inexistente",
+      "expectedOutcome": "InvalidOptionRejected",
+      "expectedBlockDelta": 0
+    },
+    {
+      "id": "TEC-003",
+      "kind": "Technical",
+      "category": "cancelacion",
+      "expectedOutcome": "Cancelled",
+      "expectedBlockDelta": 0
+    },
+    {
+      "id": "TEC-004",
+      "kind": "Technical",
+      "category": "stale-snapshot",
+      "expectedOutcome": "StaleRejected",
+      "expectedBlockDelta": 0,
+      "expectedCode": "INS-002"
+    },
+    {
+      "id": "TEC-005",
+      "kind": "Technical",
+      "category": "rollback-multiples",
+      "expectedOutcome": "TransactionRolledBack",
+      "expectedBlockDelta": 0,
+      "expectedCode": "E2E-ROLLBACK"
+    },
+    {
+      "id": "TEC-006",
+      "kind": "Technical",
+      "category": "unidades",
+      "expectedOutcome": "UnitsBlocked",
+      "expectedBlockDelta": 0,
+      "expectedCode": "CAP-003"
+    },
+    {
+      "id": "TEC-007",
+      "kind": "Technical",
+      "category": "seleccion-ambigua",
+      "expectedOutcome": "SelectionBlocked",
+      "expectedBlockDelta": 0
+    },
+    {
+      "id": "TEC-008",
+      "kind": "Technical",
+      "category": "entidad-sin-huella",
+      "expectedOutcome": "GeometryBlocked",
+      "expectedBlockDelta": 0
+    },
+    {
+      "id": "TEC-009",
+      "kind": "Technical",
+      "category": "planificacion-sin-escritura",
+      "expectedOutcome": "PlanOnly",
+      "expectedBlockDelta": 0
+    },
+    {
+      "id": "TEC-010",
+      "kind": "Technical",
+      "category": "persistencia-tras-reabrir",
+      "expectedOutcome": "Persisted",
+      "expectedBlockDelta": 1
+    },
+    {
+      "id": "UX-01A",
+      "kind": "Usability",
+      "category": "relativa-viable",
+      "pairId": "UX-01",
+      "variant": "A",
+      "expectedOutcome": "Committed",
+      "expectedBlockDelta": 1
+    },
+    {
+      "id": "UX-01B",
+      "kind": "Usability",
+      "category": "relativa-viable",
+      "pairId": "UX-01",
+      "variant": "B",
+      "expectedOutcome": "Committed",
+      "expectedBlockDelta": 1
+    },
+    {
+      "id": "UX-02A",
+      "kind": "Usability",
+      "category": "conflicto-y-reparacion",
+      "pairId": "UX-02",
+      "variant": "A",
+      "expectedOutcome": "Committed",
+      "expectedBlockDelta": 1
+    },
+    {
+      "id": "UX-02B",
+      "kind": "Usability",
+      "category": "conflicto-y-reparacion",
+      "pairId": "UX-02",
+      "variant": "B",
+      "expectedOutcome": "Committed",
+      "expectedBlockDelta": 1
+    },
+    {
+      "id": "UX-03A",
+      "kind": "Usability",
+      "category": "lote-dos-bloques",
+      "pairId": "UX-03",
+      "variant": "A",
+      "expectedOutcome": "Committed",
+      "expectedBlockDelta": 2
+    },
+    {
+      "id": "UX-03B",
+      "kind": "Usability",
+      "category": "lote-dos-bloques",
+      "pairId": "UX-03",
+      "variant": "B",
+      "expectedOutcome": "Committed",
+      "expectedBlockDelta": 2
+    }
+  ]
+}

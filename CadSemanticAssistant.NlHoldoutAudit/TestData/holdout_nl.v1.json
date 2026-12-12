@@ -1,0 +1,969 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "CSA-NL-HO-v1.7-A2",
+  "description": "Prospective separate test set. Freeze SHA-256 before any live model runs. Gold labels require supervisor review; not a claim of independent human annotation. All requests are interpretation-only, not geometry or DWG edits.",
+  "cases": [
+    {
+      "caseId": "HO-001",
+      "category": "parafrasis",
+      "utterance": "Necesito cuatro módulos de estantería SC2 con altura 13 m y aforo de 38 huecos.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 4,
+        "attributes": {
+          "HEIGHT": "13000",
+          "CAPACITY": "38"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-002",
+      "category": "parafrasis",
+      "utterance": "Pon un equipo MX400 en el plano.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MACHINE_D",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-003",
+      "category": "parafrasis",
+      "utterance": "Agrégame cinco estanterías SC1, cada una de 7 m y 28 posiciones.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC1_A",
+        "quantity": 5,
+        "attributes": {
+          "HEIGHT": "7000",
+          "CAPACITY": "28"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-004",
+      "category": "parafrasis",
+      "utterance": "Genera una pareja de máquinas MX300.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MACHINE_C",
+        "quantity": 2,
+        "attributes": {},
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-005",
+      "category": "parafrasis",
+      "utterance": "Sitúa siete racks SC3 de 16 metros y 48 ubicaciones.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC3_A",
+        "quantity": 7,
+        "attributes": {
+          "HEIGHT": "16000",
+          "CAPACITY": "48"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-006",
+      "category": "parafrasis",
+      "utterance": "Crea una señal luminosa BEACON_A para MA-003, verde y fija.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "PARENT_CODE": "MA-003",
+          "COLOR": "Green",
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-007",
+      "category": "unidades",
+      "utterance": "Incorpora dos racks SC2 de 10,5 m de altura con 45 huecos cada uno.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 2,
+        "attributes": {
+          "HEIGHT": "10500",
+          "CAPACITY": "45"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-008",
+      "category": "unidades",
+      "utterance": "Quiero un rack SC1 de 750 cm de alto y 17 posiciones.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC1_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "7500",
+          "CAPACITY": "17"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-009",
+      "category": "unidades",
+      "utterance": "Pon tres racks SC3 que midan 14.500 milímetros de alto y tengan 53 posiciones.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC3_A",
+        "quantity": 3,
+        "attributes": {
+          "HEIGHT": "14500",
+          "CAPACITY": "53"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-010",
+      "category": "unidades",
+      "utterance": "Añade un SC2 de 9,25 metros de altura y 12 posiciones.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "9250",
+          "CAPACITY": "12"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-011",
+      "category": "unidades",
+      "utterance": "Dibuja dos racks SC1 de 6,4 m de altura y 14 ubicaciones.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC1_A",
+        "quantity": 2,
+        "attributes": {
+          "HEIGHT": "6400",
+          "CAPACITY": "14"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-012",
+      "category": "unidades",
+      "utterance": "Solicito seis estanterías SC3 de 15 metros y 55 posiciones.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC3_A",
+        "quantity": 6,
+        "attributes": {
+          "HEIGHT": "15000",
+          "CAPACITY": "55"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-013",
+      "category": "atributos_incompletos",
+      "utterance": "Coloca un rack SC2 de altura 11 m.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "11000"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-014",
+      "category": "atributos_incompletos",
+      "utterance": "Necesito tres unidades del modelo MX200.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MACHINE_B",
+        "quantity": 3,
+        "attributes": {},
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-015",
+      "category": "atributos_incompletos",
+      "utterance": "Añade la baliza BEACON_A para MA-004 con modo Flash.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "PARENT_CODE": "MA-004",
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-016",
+      "category": "atributos_incompletos",
+      "utterance": "Prepara una botonera BUTTON_STATION_A para MA-001, con tres pulsadores, función Acknowledge.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BUTTON_STATION_A",
+        "quantity": 1,
+        "attributes": {
+          "PARENT_CODE": "MA-001",
+          "BUTTONS": "3",
+          "FUNCTION": "Acknowledge"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-017",
+      "category": "atributos_incompletos",
+      "utterance": "Quiero un rack SC1 que admita 31 posiciones.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC1_A",
+        "quantity": 1,
+        "attributes": {
+          "CAPACITY": "31"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-018",
+      "category": "atributos_incompletos",
+      "utterance": "Inserta una baliza BEACON_A de luz ámbar y funcionamiento intermitente para MA-005.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Amber",
+          "MODE": "Flash",
+          "PARENT_CODE": "MA-005"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-019",
+      "category": "referencias",
+      "utterance": "Pon un rack SC2 de 11 m y 42 plazas a la izquierda de la entidad seleccionada, con 750 mm de separación.",
+      "selectedEntityCount": 1,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "11000",
+          "CAPACITY": "42"
+        },
+        "placement": {
+          "reference": "SelectedEntity",
+          "direction": "Left",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": 750,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-020",
+      "category": "referencias",
+      "utterance": "Crea dos racks SC3 de 13 m y capacidad 46 debajo de MA-010, separados 1,2 metros.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC3_A",
+        "quantity": 2,
+        "attributes": {
+          "HEIGHT": "13000",
+          "CAPACITY": "46"
+        },
+        "placement": {
+          "reference": "InstanceCode",
+          "direction": "Below",
+          "referenceInstanceCode": "MA-010",
+          "interBlockSpacingMm": 1200,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-021",
+      "category": "referencias",
+      "utterance": "Sitúa una máquina MX100 encima de la pieza seleccionada dejando 250 mm.",
+      "selectedEntityCount": 1,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MACHINE_A",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "SelectedEntity",
+          "direction": "Above",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": 250,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-022",
+      "category": "referencias",
+      "utterance": "Añade un rack SC1 de 7 m y 19 huecos a la derecha del bloque RK-014 con separación 600 mm.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC1_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "7000",
+          "CAPACITY": "19"
+        },
+        "placement": {
+          "reference": "InstanceCode",
+          "direction": "Right",
+          "referenceInstanceCode": "RK-014",
+          "interBlockSpacingMm": 600,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-023",
+      "category": "referencias",
+      "utterance": "Coloca una botonera BUTTON_STATION_A con 2 pulsadores y función Reset para MA-022, debajo de esa instancia dejando 300 mm.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BUTTON_STATION_A",
+        "quantity": 1,
+        "attributes": {
+          "PARENT_CODE": "MA-022",
+          "BUTTONS": "2",
+          "FUNCTION": "Reset"
+        },
+        "placement": {
+          "reference": "InstanceCode",
+          "direction": "Below",
+          "referenceInstanceCode": "MA-022",
+          "interBlockSpacingMm": 300,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-024",
+      "category": "referencias",
+      "utterance": "Incorpora una máquina MX400 a la izquierda del elemento seleccionado con una holgura mínima de 800 mm.",
+      "selectedEntityCount": 1,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MACHINE_D",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "SelectedEntity",
+          "direction": "Left",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": 800,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-025",
+      "category": "ambiguedad",
+      "utterance": "Coloca un rack SC2 de 12 m y 50 posiciones a la derecha.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "12000",
+          "CAPACITY": "50"
+        },
+        "placement": {
+          "reference": "Unresolved",
+          "direction": "Right",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-026",
+      "category": "ambiguedad",
+      "utterance": "Añade un rack SC1 de 8m y 25 huecos junto a esta entidad.",
+      "selectedEntityCount": 1,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC1_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "8000",
+          "CAPACITY": "25"
+        },
+        "placement": {
+          "reference": "SelectedEntity",
+          "direction": "Unresolved",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-027",
+      "category": "ambiguedad",
+      "utterance": "Pon una máquina MX200 a la izquierda de cualquier rack SC1.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MACHINE_B",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "Unresolved",
+          "direction": "Left",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-028",
+      "category": "ambiguedad",
+      "utterance": "Sitúa un rack SC3 de 15 m y 20 posiciones encima de la máquina MX300.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC3_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "15000",
+          "CAPACITY": "20"
+        },
+        "placement": {
+          "reference": "Unresolved",
+          "direction": "Above",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-029",
+      "category": "ambiguedad",
+      "utterance": "Instala una baliza BEACON_A de color rojo y modo Flash al lado de este equipo.",
+      "selectedEntityCount": 1,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Red",
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "SelectedEntity",
+          "direction": "Unresolved",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-030",
+      "category": "ambiguedad",
+      "utterance": "Pon un rack SC2 de 13 m y 40 posiciones a la izquierda de algún rack.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "13000",
+          "CAPACITY": "40"
+        },
+        "placement": {
+          "reference": "Unresolved",
+          "direction": "Left",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "HO-031",
+      "category": "restricciones_fuera_alcance",
+      "utterance": "Agrega un rack SC2 de 11 m y 43 posiciones girado 90 grados.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "11000",
+          "CAPACITY": "43"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 1
+        }
+      }
+    },
+    {
+      "caseId": "HO-032",
+      "category": "restricciones_fuera_alcance",
+      "utterance": "Pon dos racks SC1 de 6 m y 23 posiciones dentro del perímetro A.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC1_A",
+        "quantity": 2,
+        "attributes": {
+          "HEIGHT": "6000",
+          "CAPACITY": "23"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 1
+        }
+      }
+    },
+    {
+      "caseId": "HO-033",
+      "category": "restricciones_fuera_alcance",
+      "utterance": "Necesito una máquina MX300 alineada con el muro este.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MACHINE_C",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 1
+        }
+      }
+    },
+    {
+      "caseId": "HO-034",
+      "category": "restricciones_fuera_alcance",
+      "utterance": "Distribuye tres racks SC3 de 15 m y 52 posiciones de manera equidistante.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC3_A",
+        "quantity": 3,
+        "attributes": {
+          "HEIGHT": "15000",
+          "CAPACITY": "52"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 1
+        }
+      }
+    },
+    {
+      "caseId": "HO-035",
+      "category": "restricciones_fuera_alcance",
+      "utterance": "Inserta un rack SC2 de 12 m y 37 plazas sobre la capa SEGURIDAD y girado 30 grados.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "12000",
+          "CAPACITY": "37"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 2
+        }
+      }
+    },
+    {
+      "caseId": "HO-036",
+      "category": "restricciones_fuera_alcance",
+      "utterance": "Coloca un equipo MX200 en el área ZONA_B y evita el solapamiento con cualquier bloque.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MACHINE_B",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 2
+        }
+      }
+    },
+    {
+      "caseId": "HO-037",
+      "category": "consultas",
+      "utterance": "¿Hay alguna estantería SC1 con más de 30 huecos?",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Query",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    },
+    {
+      "caseId": "HO-038",
+      "category": "consultas",
+      "utterance": "Enumera los equipos MX400 presentes.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Query",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    },
+    {
+      "caseId": "HO-039",
+      "category": "consultas",
+      "utterance": "Muéstrame los códigos de las balizas existentes.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Query",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    },
+    {
+      "caseId": "HO-040",
+      "category": "consultas",
+      "utterance": "Localiza las botoneras de la zona norte.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Query",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    },
+    {
+      "caseId": "HO-041",
+      "category": "consultas",
+      "utterance": "¿Cuál de las máquinas tiene mayor capacidad?",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Query",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    },
+    {
+      "caseId": "HO-042",
+      "category": "consultas",
+      "utterance": "¿Cuántas referencias de SC3 hay en la capa de racks?",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Query",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    },
+    {
+      "caseId": "HO-043",
+      "category": "operaciones_no_soportadas",
+      "utterance": "Inserta un rack SC1 y otro SC2.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Unsupported",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    },
+    {
+      "caseId": "HO-044",
+      "category": "operaciones_no_soportadas",
+      "utterance": "Crea una máquina MX100 junto con una baliza BEACON_A.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Unsupported",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    },
+    {
+      "caseId": "HO-045",
+      "category": "operaciones_no_soportadas",
+      "utterance": "Elimina todos los objetos de la capa TEST.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Unsupported",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    },
+    {
+      "caseId": "HO-046",
+      "category": "operaciones_no_soportadas",
+      "utterance": "Convierte este DWG a DXF.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Unsupported",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    },
+    {
+      "caseId": "HO-047",
+      "category": "operaciones_no_soportadas",
+      "utterance": "Genera cinco racks SC2 y dos máquinas MX200.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Unsupported",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    },
+    {
+      "caseId": "HO-048",
+      "category": "operaciones_no_soportadas",
+      "utterance": "Modifica la altura de los racks existentes a 9 m.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Unsupported",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    }
+  ]
+}
