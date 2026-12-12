@@ -100,6 +100,13 @@ public static class SemanticAssistantPaletteHost
 
         paletteSet.AddVisual("Query", view, true);
 
+        // Separate WPF tab: the semantic query workflow remains unchanged.
+        NaturalLanguageInsertionPaletteView insertionView = new()
+        {
+            SubmitInstruction = CadNlPaletteDispatch.Submit
+        };
+        paletteSet.AddVisual("Inserción NL", insertionView, true);
+
         _paletteSet = paletteSet;
     }
 }

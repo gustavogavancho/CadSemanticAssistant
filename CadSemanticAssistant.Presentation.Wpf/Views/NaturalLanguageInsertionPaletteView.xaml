@@ -1,0 +1,41 @@
+<UserControl x:Class="CadSemanticAssistant.Presentation.Wpf.Views.NaturalLanguageInsertionPaletteView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#1E1E1E"
+             Foreground="#E0E0E0"
+             FontFamily="Segoe UI" FontSize="12">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="12">
+            <TextBlock Text="Inserción con lenguaje natural"
+                       FontSize="15" FontWeight="SemiBold" Foreground="White" />
+            <TextBlock Margin="0,8,0,12" TextWrapping="Wrap" Foreground="#BBBBBB"
+                       Text="Describe qué bloque deseas insertar, dónde y con qué atributos. El asistente comprobará el dibujo antes de escribir." />
+            <TextBlock Text="Instrucción CAD" FontWeight="SemiBold" />
+            <TextBox x:Name="InstructionTextBox" Margin="0,6,0,10"
+                     MinHeight="125" MaxLength="3000" AcceptsReturn="True"
+                     TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                     Padding="8" Background="#292929" Foreground="White"
+                     BorderBrush="#555555"
+                     Text="Inserta un rack SC2 de 12 metros de altura y 40 posiciones a la derecha del bloque seleccionado dejando 500 milímetros de separación." />
+            <Button x:Name="SendButton" Height="34" Click="SendButton_Click"
+                    Content="Enviar a AutoCAD" FontWeight="SemiBold"
+                    Background="#2772A8" Foreground="White" />
+            <TextBlock x:Name="FeedbackText" Margin="0,10,0,0"
+                       TextWrapping="Wrap" Foreground="#C8D9EE"
+                       Text="Selecciona una copia de prueba antes de enviar." />
+            <Border BorderBrush="#494949" BorderThickness="1" Margin="0,18,0,0" Padding="10">
+                <StackPanel>
+                    <TextBlock Text="Pasos y seguridad" FontWeight="SemiBold" />
+                    <TextBlock Margin="0,6,0,0" TextWrapping="Wrap" Foreground="#BBBBBB"
+                               Text="1. Abre CadSemanticAssistant-Test-*.dwg (INSUNITS=4)." />
+                    <TextBlock Margin="0,3,0,0" TextWrapping="Wrap" Foreground="#BBBBBB"
+                               Text="2. Preselecciona la referencia en el dibujo o selecciónala cuando AutoCAD la solicite." />
+                    <TextBlock Margin="0,3,0,0" TextWrapping="Wrap" Foreground="#BBBBBB"
+                               Text="3. Revisa las alternativas y completa los atributos en la línea de comandos." />
+                    <TextBlock Margin="0,3,0,0" TextWrapping="Wrap" Foreground="#BBBBBB"
+                               Text="4. Solo CONFIRM permite insertar, previa revalidación transaccional." />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
