@@ -68,6 +68,17 @@ public static class CadNlPaletteDispatch
         return SubmitAction(action, "CSA_NL_REVIEW\n");
     }
 
+    public static (bool Accepted, string Message) SubmitRevision(string sessionId, string followUp)
+    {
+        CadNlVisualAction action = new()
+        {
+            Kind = CadNlVisualActionKind.Revise,
+            SessionId = sessionId,
+            RevisionText = followUp?.Trim()
+        };
+        return SubmitAction(action, "CSA_NL_REVISE\n");
+    }
+
     public static (bool Accepted, string Message) SubmitConfirmation(string sessionId)
     {
         CadNlVisualAction action = new()

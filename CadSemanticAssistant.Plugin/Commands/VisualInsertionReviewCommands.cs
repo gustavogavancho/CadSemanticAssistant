@@ -2,6 +2,7 @@ using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.EditorInput;
 using Autodesk.AutoCAD.Runtime;
 using CadSemanticAssistant.Application.Geometry;
+using CadSemanticAssistant.Infrastructure.Configuration.Catalog;
 using CadSemanticAssistant.Plugin.Services;
 using CadSemanticAssistant.Plugin.UI;
 using CadSemanticAssistant.Presentation.Wpf.Views;
@@ -54,6 +55,70 @@ public sealed class VisualInsertionReviewCommands
         {
             editor.WriteMessage("\nCSA_NL_REVIEW failed: " + exception.Message + "\n");
             SemanticAssistantPaletteHost.PublishStatus("No se pudo revisar: " + exception.Message);
+        }
+    }
+
+    [CommandMethod("CSA_NL_REVISE", CommandFlags.Modal)]
+    public void ReviseVisualRequest()
+    {
+        Document? document = AcadApplication.DocumentManager.MdiActiveDocument;
+        if (document is null)
+        {
+            return;
+        }
+        Editor editor = document.Editor;
+        if (CadNlPaletteDispatch.TakeAction(document, CadNlVisualActionKind.Revise,
+                out CadNlVisualAction? request) != CadNlPaletteRequestTakeStatus.Accepted ||
+            request is null)
+        {
+            editor.WriteMessage("\nBLOCKED: refinamiento WPF no vigente o DWG incorrecto.\n");
+            SemanticAssistantPaletteHost.PublishStatus("Refinamiento rechazado: solicitud caducada o dibujo incorrecto.");
+            return;
+        }
+        try
+        {
+            SemanticAssistantPaletteHost.PublishProgress("Comprobando que el dibujo sigue intacto…");
+            if (!CadNlPaletteVisualWorkflow.TryGetRevisionContext(document, request.SessionId,
+                out CadDrawingGeometryContext2D? original, out string? catalogPath, out string error))
+            {
+                editor.WriteMessage("\nCSA_NL_REVISE: BLOCKED: " + error + "\n");
+                SemanticAssistantPaletteHost.PublishStatus(error);
+                return;
+            }
+            // Never use a stale snapshot as though it described the current DWG.
+            // PICKFIRST is intentionally ignored by the snapshot guard: the old
+            // reference was resolved when the original utterance was interpreted.
+            CapturedCadDrawing2D current;
+            using (DocumentLock documentLock = document.LockDocument())
+            {
+                current = new AutoCadGeometryContextReader2D().Capture(document);
+            }
+            CadDrawingGeometryContext2D refreshed = new CadDrawingGeometryContextNormalizer2D(
+                new JsonBlockCatalogProvider(catalogPath!)).Normalize(current);
+            if (!CadNlDrawingSnapshotGuard.IsUnchanged(original!, refreshed))
+            {
+                string reason = "El DWG ha cambiado desde la propuesta anterior. " +
+                    "Cancela la sesión e inicia una nueva. Ninguna escritura.";
+                editor.WriteMessage("\nCSA_NL_REVISE: BLOCKED: " + reason + "\n");
+                SemanticAssistantPaletteHost.PublishStatus(reason);
+                return;
+            }
+            SemanticAssistantPaletteHost.PublishProgress("Recalculando alternativas del turno…");
+            if (!CadNlPaletteVisualWorkflow.TryRevise(document, request, refreshed,
+                out NlVisualReviewPresentation? presentation, out string failure))
+            {
+                editor.WriteMessage("\nCSA_NL_REVISE: BLOCKED: " + failure + " Ninguna escritura.\n");
+                SemanticAssistantPaletteHost.PublishStatus(failure);
+                return;
+            }
+            editor.WriteMessage("\nCSA_NL_REVISE: turno " + presentation!.TurnNumber +
+                ", alternativas=" + presentation.Options.Count + ". No se modificó el DWG.\n");
+            SemanticAssistantPaletteHost.PublishPlanning(presentation);
+        }
+        catch (System.Exception exception)
+        {
+            editor.WriteMessage("\nCSA_NL_REVISE failed: " + exception.Message + "\n");
+            SemanticAssistantPaletteHost.PublishStatus("No se pudo recalcular: " + exception.Message);
         }
     }
 

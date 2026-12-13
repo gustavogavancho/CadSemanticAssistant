@@ -9,6 +9,7 @@ public enum CadNlPaletteBusyOperation
 {
     None,
     Plan,
+    Revise,
     Review,
     Confirm
 }

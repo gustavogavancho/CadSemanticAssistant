@@ -4,6 +4,8 @@ namespace CadSemanticAssistant.Presentation.Wpf.Views;
 public sealed class NlVisualReviewPresentation
 {
     public required string SessionId { get; init; }
+    public int TurnNumber { get; init; } = 1;
+    public IReadOnlyList<string> ConversationHistory { get; init; } = [];
     public required string DrawingName { get; init; }
     public required string ModelName { get; init; }
     public required string Explanation { get; init; }

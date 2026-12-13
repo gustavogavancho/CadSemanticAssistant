@@ -17,6 +17,7 @@ public sealed class CadNlPaletteBusyStateTests
 
     [Theory]
     [InlineData(CadNlPaletteBusyOperation.Plan)]
+    [InlineData(CadNlPaletteBusyOperation.Revise)]
     [InlineData(CadNlPaletteBusyOperation.Review)]
     [InlineData(CadNlPaletteBusyOperation.Confirm)]
     public void TracksTheActiveOperationAndPreventsDuplicates(CadNlPaletteBusyOperation operation)

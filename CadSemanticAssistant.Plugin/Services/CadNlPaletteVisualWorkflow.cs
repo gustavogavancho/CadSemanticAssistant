@@ -38,7 +38,7 @@ public static class CadNlPaletteVisualWorkflow
     public static bool TryStage(Document document, string instruction, BlockInsertionRequest intent,
         CadDrawingGeometryContext2D snapshot, InteractiveConstraintResolutionSession session,
         string catalogPath, byte[] catalogSha256, out NlVisualReviewPresentation? presentation,
-        out string error)
+        out string error, int turnNumber = 1)
     {
         presentation = null;
         error = string.Empty;
@@ -115,12 +115,14 @@ public static class CadNlPaletteVisualWorkflow
                     Blocks = blocks.AsReadOnly()
                 });
             }
+            string uiSessionId = Guid.NewGuid().ToString("N");
             _pending = new Pending
             {
                 Document = document,
                 DocumentName = document.Name,
                 StartedUtc = DateTimeOffset.UtcNow,
-                SessionId = session.SessionId,
+                SessionId = uiSessionId,
+                TurnNumber = turnNumber,
                 Original = session,
                 Snapshot = snapshot,
                 CatalogPath = catalogPath,
@@ -130,7 +132,10 @@ public static class CadNlPaletteVisualWorkflow
             };
             presentation = new NlVisualReviewPresentation
             {
-                SessionId = session.SessionId,
+                SessionId = uiSessionId,
+                TurnNumber = turnNumber,
+                ConversationHistory = session.NegotiationHistory.Select(item =>
+                    "Turno " + (item.ToRevision) + ": " + item.UserInstruction).ToArray(),
                 DrawingName = document.Name,
                 ModelName = definition.BlockName,
                 Explanation = session.Explanation,
@@ -139,6 +144,115 @@ public static class CadNlPaletteVisualWorkflow
                 Options = options.AsReadOnly()
             };
             return true;
+        }
+    }
+
+    /// <summary>Obtains a drawing-bound context for a fresh read-only capture.</summary>
+    public static bool TryGetRevisionContext(Document document, string uiSessionId,
+        out CadDrawingGeometryContext2D? snapshot, out string? catalogPath, out string error)
+    {
+        snapshot = null;
+        catalogPath = null;
+        lock (Sync)
+        {
+            if (!TryCurrent(document, uiSessionId, out Pending? pending, out error))
+            {
+                return false;
+            }
+            if (!IsCatalogCurrent(pending!))
+            {
+                error = "El catálogo ha cambiado. Cancela y planifica nuevamente.";
+                return false;
+            }
+            snapshot = pending!.Snapshot;
+            catalogPath = pending.CatalogPath;
+            return true;
+        }
+    }
+
+    /// <summary>
+    /// A4: explicitly revise the SAME intent and reference using a bounded grammar.
+    /// Rebuild with the existing negotiation service; rotate the UI token on success
+    /// so old review/confirmation messages can never authorize a new proposal.
+    /// </summary>
+    public static bool TryRevise(Document document, CadNlVisualAction action,
+        CadDrawingGeometryContext2D latestSnapshot,
+        out NlVisualReviewPresentation? presentation, out string error)
+    {
+        presentation = null;
+        lock (Sync)
+        {
+            if (!TryCurrent(document, action.SessionId, out Pending? pending, out error))
+            {
+                return false;
+            }
+            if (action.Kind != CadNlVisualActionKind.Revise ||
+                !IsCatalogCurrent(pending!) ||
+                !CadNlDrawingSnapshotGuard.IsUnchanged(pending!.Snapshot, latestSnapshot))
+            {
+                error = "El DWG o el catálogo han cambiado. Cancela y vuelve a planificar. Ninguna escritura.";
+                return false;
+            }
+            if (!CadNlPlacementRevisionParser.TryApply(pending.Intent, action.RevisionText,
+                out BlockInsertionRequest? updated, out error))
+            {
+                return false;
+            }
+            JsonBlockCatalogProvider catalog = new(pending.CatalogPath);
+            string rulesPath = Path.Combine(PluginPaths.PluginDirectory,
+                "Config", "reglas_dominio.v1.json");
+            SemanticValidationSettings settings = JsonSemanticRuleSettingsLoader.Load(rulesPath);
+            ConversationalGeometryBridgeResult2D bridge =
+                new ConversationalInsertionGeometryBridge2D(catalog, settings)
+                    .Adapt(updated!, pending.Snapshot);
+            if (!bridge.CanPlan)
+            {
+                error = "No se pudo adaptar el refinamiento: " + string.Join(" | ", bridge.Issues.Take(6));
+                return false;
+            }
+            CadDrawingDryRunResult2D dryRun = new CadDrawingDryRunPlanningService2D(catalog)
+                .Prepare(Guid.NewGuid().ToString("N"), pending.Snapshot, bridge.Input!);
+            if (dryRun.Status != CadDrawingDryRunStatus.Prepared || dryRun.Request is null)
+            {
+                error = "El refinamiento no produjo un plan válido.";
+                return false;
+            }
+            InteractiveConstraintResolutionSession revised;
+            try
+            {
+                revised = new InteractiveConstraintResolutionService(catalog).Revise(
+                    pending.Original, pending.Original.Revision, dryRun.Request,
+                    action.RevisionText!, pending.Original.SearchOptions);
+            }
+            catch (ArgumentException exception)
+            {
+                error = "Refinamiento rechazado: " + exception.Message;
+                return false;
+            }
+            if (revised.Stage != ConstraintResolutionStage.AwaitingSelection ||
+                revised.Options.Count == 0)
+            {
+                error = "No se encontraron posiciones viables. Mantén la propuesta anterior o prueba otro cambio.";
+                return false;
+            }
+            // No mutation until the complete new session is proven viable.
+            _pending = null;
+            try
+            {
+                if (!TryStage(document, pending.Instruction + " | " + action.RevisionText,
+                    updated!, pending.Snapshot, revised, pending.CatalogPath,
+                    pending.CatalogSha256, out presentation, out error, pending.TurnNumber + 1))
+                {
+                    _pending = pending; // The old proposal is still reviewable.
+                    return false;
+                }
+                return true;
+            }
+            catch
+            {
+                _pending = pending;
+                throw;
+            }
         }
     }
 
@@ -370,6 +484,7 @@ public static class CadNlPaletteVisualWorkflow
         public required string DocumentName { get; init; }
         public required DateTimeOffset StartedUtc { get; init; }
         public required string SessionId { get; init; }
+        public required int TurnNumber { get; init; }
         public required string Instruction { get; init; }
         public required BlockInsertionRequest Intent { get; init; }
         public required CadDrawingGeometryContext2D Snapshot { get; init; }

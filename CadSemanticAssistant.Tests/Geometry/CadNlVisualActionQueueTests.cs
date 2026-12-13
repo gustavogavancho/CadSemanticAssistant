@@ -11,6 +11,7 @@ public sealed class CadNlVisualActionQueueTests
     [Theory]
     [InlineData(CadNlVisualActionKind.Review)]
     [InlineData(CadNlVisualActionKind.Confirm)]
+    [InlineData(CadNlVisualActionKind.Revise)]
     public void CorrectDrawingAndKind_AcceptsExactlyOnce(CadNlVisualActionKind kind)
     {
         CadNlVisualActionQueue queue = new();
@@ -108,13 +109,50 @@ public sealed class CadNlVisualActionQueueTests
         Assert.Equal("12000", actual!.AttributesByProposalKey["key"]["HEIGHT"]);
     }
 
+    [Fact]
+    public void RejectsRevisionWithoutInstruction()
+    {
+        CadNlVisualActionQueue queue = new();
+        Assert.False(queue.TryEnqueue("doc-1", Drawing, new CadNlVisualAction
+        {
+            Kind = CadNlVisualActionKind.Revise,
+            SessionId = "session-1",
+            RevisionText = " "
+        }, Now, out _));
+    }
+
+    [Fact]
+    public void RejectsOversizedRevision()
+    {
+        CadNlVisualActionQueue queue = new();
+        Assert.False(queue.TryEnqueue("doc-1", Drawing, new CadNlVisualAction
+        {
+            Kind = CadNlVisualActionKind.Revise,
+            SessionId = "session-1",
+            RevisionText = new string('a', 501)
+        }, Now, out _));
+    }
+
+    [Fact]
+    public void RevisionCannotBeReplayedOnAnotherDocument()
+    {
+        CadNlVisualActionQueue queue = new();
+        Assert.True(queue.TryEnqueue("doc-1", Drawing, Action(CadNlVisualActionKind.Revise),
+            Now, out _));
+        Assert.Equal(CadNlPaletteRequestTakeStatus.WrongDocument,
+            queue.Take("doc-2", Drawing, CadNlVisualActionKind.Revise, Now, out _));
+        Assert.Equal(CadNlPaletteRequestTakeStatus.Empty,
+            queue.Take("doc-1", Drawing, CadNlVisualActionKind.Revise, Now, out _));
+    }
+
     private static CadNlVisualAction Action(CadNlVisualActionKind kind)
     {
         return new CadNlVisualAction
         {
             Kind = kind,
             SessionId = "session-1",
-            OptionId = kind == CadNlVisualActionKind.Review ? "ALT-001" : null
+            OptionId = kind == CadNlVisualActionKind.Review ? "ALT-001" : null,
+            RevisionText = kind == CadNlVisualActionKind.Revise ? "mejor debajo" : null
         };
     }
 }

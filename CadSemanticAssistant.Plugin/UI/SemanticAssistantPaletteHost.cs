@@ -137,6 +137,7 @@ public static class SemanticAssistantPaletteHost
         {
             SubmitInstruction = CadNlPaletteDispatch.Submit,
             SubmitReview = CadNlPaletteDispatch.SubmitReview,
+            SubmitRevision = CadNlPaletteDispatch.SubmitRevision,
             SubmitConfirmation = CadNlPaletteDispatch.SubmitConfirmation,
             CancelSession = CadNlPaletteDispatch.CancelReview
         };

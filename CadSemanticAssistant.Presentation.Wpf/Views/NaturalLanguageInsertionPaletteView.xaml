@@ -66,6 +66,27 @@
                 </StackPanel>
             </Border>
 
+            <Border x:Name="RevisionPanel" Visibility="Collapsed" BorderBrush="#50738E"
+                    BorderThickness="1" Margin="0,12,0,0" Padding="10">
+                <StackPanel>
+                    <TextBlock Text="Refinar ubicación (conversación)" FontSize="14"
+                               FontWeight="SemiBold" Foreground="#FFFFFF" />
+                    <TextBlock x:Name="ConversationHistoryText" Margin="0,6,0,7"
+                               Foreground="#BBD9EC" TextWrapping="Wrap" />
+                    <TextBlock Text="Antes de revisar, cambia dirección o separación sin empezar otra solicitud. Se conservan el modelo, la cantidad y los atributos de la instrucción inicial; las ediciones manuales deben repetirse."
+                               Foreground="#BBBBBB" TextWrapping="Wrap" />
+                    <TextBox x:Name="RevisionTextBox" Margin="0,9,0,8" MinHeight="60" MaxLength="500"
+                             AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                             Padding="8" Background="#292929" Foreground="#FFFFFF" BorderBrush="#555555"
+                             Text="Mejor colócalo debajo, dejando un metro de separación." />
+                    <Button x:Name="RevisionButton" Height="34" Click="RevisionButton_Click"
+                            Content="Modificar restricciones y recalcular" Background="#34607D"
+                            Foreground="White" FontWeight="SemiBold" />
+                    <TextBlock x:Name="RevisionStatusText" Margin="0,8,0,0" TextWrapping="Wrap"
+                               Foreground="#FFD799" />
+                </StackPanel>
+            </Border>
+
             <Border x:Name="ConfirmationPanel" Visibility="Collapsed" BorderBrush="#B68A42"
                     BorderThickness="1" Margin="0,12,0,0" Padding="10">
                 <StackPanel>

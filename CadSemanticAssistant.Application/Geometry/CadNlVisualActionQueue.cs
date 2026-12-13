@@ -3,7 +3,8 @@ namespace CadSemanticAssistant.Application.Geometry;
 public enum CadNlVisualActionKind
 {
     Review,
-    Confirm
+    Confirm,
+    Revise
 }
 
 /// <summary>One-shot immutable data copied from a WPF interaction.</summary>
@@ -12,6 +13,7 @@ public sealed class CadNlVisualAction
     public required CadNlVisualActionKind Kind { get; init; }
     public required string SessionId { get; init; }
     public string? OptionId { get; init; }
+    public string? RevisionText { get; init; }
     public IReadOnlyDictionary<string, IReadOnlyDictionary<string, string?>> AttributesByProposalKey { get; init; } =
         new Dictionary<string, IReadOnlyDictionary<string, string?>>();
 }
@@ -32,7 +34,9 @@ public sealed class CadNlVisualActionQueue
         if (string.IsNullOrWhiteSpace(documentIdentity) ||
             !CadConversationalInsertionExecutionPolicy.IsEligibleCopy(documentName) ||
             action is null || string.IsNullOrWhiteSpace(action.SessionId) ||
-            (action.Kind == CadNlVisualActionKind.Review && string.IsNullOrWhiteSpace(action.OptionId)))
+            (action.Kind == CadNlVisualActionKind.Review && string.IsNullOrWhiteSpace(action.OptionId)) ||
+            (action.Kind == CadNlVisualActionKind.Revise &&
+                (string.IsNullOrWhiteSpace(action.RevisionText) || action.RevisionText.Length > 500)))
         {
             message = "Solicitud de revisión/confirmación inválida o dibujo no autorizado.";
             return false;
@@ -61,6 +65,7 @@ public sealed class CadNlVisualActionQueue
                 Kind = action.Kind,
                 SessionId = action.SessionId,
                 OptionId = action.OptionId,
+                RevisionText = action.RevisionText,
                 AttributesByProposalKey = copy
             };
             _pending = new Pending(documentIdentity, documentName!, safeAction, nowUtc);

@@ -13,6 +13,7 @@ public partial class NaturalLanguageInsertionPaletteView : UserControl
 
     public Func<string, (bool Accepted, string Message)>? SubmitInstruction { get; set; }
     public Func<NlVisualReviewSubmission, (bool Accepted, string Message)>? SubmitReview { get; set; }
+    public Func<string, string, (bool Accepted, string Message)>? SubmitRevision { get; set; }
     public Func<string, (bool Accepted, string Message)>? SubmitConfirmation { get; set; }
     public Func<string, (bool Accepted, string Message)>? CancelSession { get; set; }
 
@@ -40,6 +41,7 @@ public partial class NaturalLanguageInsertionPaletteView : UserControl
             {
                 _presentation = null;
                 PlanningPanel.Visibility = Visibility.Collapsed;
+                RevisionPanel.Visibility = Visibility.Collapsed;
                 ConfirmationPanel.Visibility = Visibility.Collapsed;
                 CancelButton.Visibility = Visibility.Collapsed;
                 StartBusy(CadNlPaletteBusyOperation.Plan,
@@ -61,6 +63,13 @@ public partial class NaturalLanguageInsertionPaletteView : UserControl
         SendButton.IsEnabled = false;
         CancelButton.IsEnabled = true;
         PlanningPanel.Visibility = Visibility.Visible;
+        RevisionPanel.Visibility = Visibility.Visible;
+        RevisionButton.IsEnabled = true;
+        RevisionTextBox.IsEnabled = true;
+        RevisionStatusText.Text = "Nueva propuesta lista. Puedes seguir refinando antes de revisar.";
+        ConversationHistoryText.Text = "Turno " + presentation.TurnNumber +
+            (presentation.ConversationHistory.Count == 0 ? " — solicitud inicial." :
+                Environment.NewLine + string.Join(Environment.NewLine, presentation.ConversationHistory));
         ConfirmationPanel.Visibility = Visibility.Collapsed;
         CancelButton.Visibility = Visibility.Visible;
         DrawingText.Text = "DWG: " + presentation.DrawingName + " | Modelo: " + presentation.ModelName;
@@ -87,6 +96,8 @@ public partial class NaturalLanguageInsertionPaletteView : UserControl
         EndBusy();
         CancelButton.IsEnabled = true;
         ReviewButton.IsEnabled = false;
+        RevisionButton.IsEnabled = false;
+        RevisionTextBox.IsEnabled = false;
         SetReviewInputsEnabled(false);
         ConfirmationSummaryText.Text = confirmation.Summary;
         ConfirmationPanel.Visibility = Visibility.Visible;
@@ -108,6 +119,10 @@ public partial class NaturalLanguageInsertionPaletteView : UserControl
     {
         CadNlPaletteBusyOperation previous = _busy.Current;
         FeedbackText.Text = message;
+        if (previous == CadNlPaletteBusyOperation.Revise)
+        {
+            RevisionStatusText.Text = message;
+        }
         EndBusy();
         if (finished)
         {
@@ -121,7 +136,14 @@ public partial class NaturalLanguageInsertionPaletteView : UserControl
         else
         {
             CancelButton.IsEnabled = true;
-            if (previous == CadNlPaletteBusyOperation.Review &&
+            RevisionButton.IsEnabled = ConfirmationPanel.Visibility != Visibility.Visible;
+            RevisionTextBox.IsEnabled = ConfirmationPanel.Visibility != Visibility.Visible;
+            if (previous == CadNlPaletteBusyOperation.Revise &&
+                ConfirmationPanel.Visibility == Visibility.Visible)
+            {
+                ConfirmButton.IsEnabled = true;
+            }
+            if (previous is (CadNlPaletteBusyOperation.Review or CadNlPaletteBusyOperation.Revise) &&
                 ConfirmationPanel.Visibility != Visibility.Visible)
             {
                 ReviewButton.IsEnabled = true;
@@ -147,13 +169,15 @@ public partial class NaturalLanguageInsertionPaletteView : UserControl
         SendButton.IsEnabled = false;
         InstructionTextBox.IsEnabled = false;
         ReviewButton.IsEnabled = false;
+        RevisionButton.IsEnabled = false;
+        RevisionTextBox.IsEnabled = false;
         ConfirmButton.IsEnabled = false;
         SetReviewInputsEnabled(false);
         // Review is read-only. Allow the user to cancel a stalled queued review,
         // invalidating its session and discarding the one-shot action.
         // Never allow cancellation while a confirmed write could be executing.
-        CancelButton.IsEnabled = operation == CadNlPaletteBusyOperation.Review &&
-            _presentation is not null;
+        CancelButton.IsEnabled = operation is (CadNlPaletteBusyOperation.Review or
+            CadNlPaletteBusyOperation.Revise) && _presentation is not null;
     }
 
     private void EndBusy()
@@ -290,6 +314,38 @@ public partial class NaturalLanguageInsertionPaletteView : UserControl
         }
     }
 
+    private void RevisionButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_busy.IsBusy || _presentation is null || SubmitRevision is null)
+        {
+            return;
+        }
+        string instruction = RevisionTextBox.Text.Trim();
+        if (instruction.Length == 0 || instruction.Length > 500)
+        {
+            FeedbackText.Text = "Escribe un refinamiento de hasta 500 caracteres.";
+            RevisionStatusText.Text = FeedbackText.Text;
+            return;
+        }
+        try
+        {
+            (bool accepted, string message) = SubmitRevision(_presentation.SessionId, instruction);
+            FeedbackText.Text = message;
+            RevisionStatusText.Text = message;
+            if (accepted)
+            {
+                StartBusy(CadNlPaletteBusyOperation.Revise,
+                    "Recalculando restricciones de la conversación…",
+                    "Se conserva el bloque de referencia. Se verificará que el DWG no haya cambiado.");
+            }
+        }
+        catch (System.Exception exception)
+        {
+            FeedbackText.Text = "No se pudo enviar el refinamiento: " + exception.Message;
+            RevisionStatusText.Text = FeedbackText.Text;
+        }
+    }
+
     private void ConfirmButton_Click(object sender, RoutedEventArgs e)
     {
         if (_busy.IsBusy || _presentation is null || SubmitConfirmation is null ||
@@ -316,7 +372,8 @@ public partial class NaturalLanguageInsertionPaletteView : UserControl
 
     private void CancelButton_Click(object sender, RoutedEventArgs e)
     {
-        if ((_busy.IsBusy && _busy.Current != CadNlPaletteBusyOperation.Review) ||
+        if ((_busy.IsBusy && _busy.Current is not (CadNlPaletteBusyOperation.Review or
+            CadNlPaletteBusyOperation.Revise)) ||
             _presentation is null || CancelSession is null)
         {
             return;
@@ -334,12 +391,15 @@ public partial class NaturalLanguageInsertionPaletteView : UserControl
         _presentation = null;
         EndBusy();
         PlanningPanel.Visibility = Visibility.Collapsed;
+        RevisionPanel.Visibility = Visibility.Collapsed;
         ConfirmationPanel.Visibility = Visibility.Collapsed;
         CancelButton.Visibility = Visibility.Collapsed;
         OptionsList.ItemsSource = null;
         SetReviewInputsEnabled(true);
         SendButton.IsEnabled = true;
         ReviewButton.IsEnabled = false;
+        RevisionButton.IsEnabled = false;
+        RevisionTextBox.IsEnabled = true;
         ConfirmButton.IsEnabled = false;
         CancelButton.IsEnabled = false;
         InstructionTextBox.IsEnabled = true;
