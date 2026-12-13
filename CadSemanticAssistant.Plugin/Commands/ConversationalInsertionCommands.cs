@@ -17,6 +17,8 @@ using CadSemanticAssistant.Infrastructure.Configuration.Catalog;
 using CadSemanticAssistant.Infrastructure.Configuration.Semantics;
 using CadSemanticAssistant.Plugin.Infrastructure;
 using CadSemanticAssistant.Plugin.Services;
+using CadSemanticAssistant.Plugin.UI;
+using CadSemanticAssistant.Presentation.Wpf.Views;
 using AcadApplication = Autodesk.AutoCAD.ApplicationServices.Application;
 
 [assembly: CommandClass(typeof(CadSemanticAssistant.Plugin.Commands.ConversationalInsertionCommands))]
@@ -48,16 +50,26 @@ public sealed class ConversationalInsertionCommands
         {
             editor.WriteMessage("\nBLOCKED: la instrucción enviada desde la paleta " +
                 "caducó o pertenece a otro DWG. Ninguna escritura.\n");
+            SemanticAssistantPaletteHost.PublishStatus(
+                "Solicitud caducada o perteneciente a otro DWG. Vuelve a planificar.", true);
             return;
         }
         if (!CadConversationalInsertionExecutionPolicy.IsEligibleCopy(document.Name))
         {
             editor.WriteMessage("\nBLOCKED: CSA_INSERT_NL solo admite copias CadSemanticAssistant-Test-*.dwg.\n");
+            if (queueStatus == CadNlPaletteRequestTakeStatus.Accepted)
+            {
+                SemanticAssistantPaletteHost.PublishStatus("DWG no autorizado.", true);
+            }
             return;
         }
 
         try
         {
+            if (queueStatus == CadNlPaletteRequestTakeStatus.Accepted)
+            {
+                SemanticAssistantPaletteHost.PublishProgress("Leyendo el contexto del dibujo…");
+            }
             // PICKFIRST is captured BEFORE the first command-line prompt.
             SemanticMappingConfiguration mapping = new JsonSemanticMappingConfigurationProvider(
                 PluginPaths.SemanticMappingConfiguration).GetConfiguration();
@@ -82,6 +94,7 @@ public sealed class ConversationalInsertionCommands
                 if (reference.Status != PromptStatus.OK)
                 {
                     editor.WriteMessage("\nCANCELLED. Ninguna escritura.\n");
+                    SemanticAssistantPaletteHost.PublishStatus("Selección cancelada. Ninguna escritura.", true);
                     return;
                 }
                 editor.SetImpliedSelection([reference.ObjectId]);
@@ -106,6 +119,10 @@ public sealed class ConversationalInsertionCommands
                     editor.WriteMessage($"\n  [{issue.Code}] {issue.Message}");
                 }
                 editor.WriteMessage("\nBLOCKED: el contexto DWG no es seguro. Ninguna escritura.\n");
+                if (queueStatus == CadNlPaletteRequestTakeStatus.Accepted)
+                {
+                    SemanticAssistantPaletteHost.PublishStatus("Contexto CAD incompatible o inseguro.", true);
+                }
                 return;
             }
 
@@ -129,6 +146,10 @@ public sealed class ConversationalInsertionCommands
             if (instructionText.Length > 3000)
             {
                 editor.WriteMessage("\nInstrucción demasiado larga. Ninguna escritura.\n");
+                if (queueStatus == CadNlPaletteRequestTakeStatus.Accepted)
+                {
+                    SemanticAssistantPaletteHost.PublishStatus("Instrucción demasiado larga.", true);
+                }
                 return;
             }
 
@@ -137,6 +158,10 @@ public sealed class ConversationalInsertionCommands
                 Environment.GetEnvironmentVariable("CSA_OPENAI_MODEL"),
                 Environment.GetEnvironmentVariable("CSA_OPENAI_REASONING_EFFORT"));
             // No DocumentLock is held across the network call.
+            if (queueStatus == CadNlPaletteRequestTakeStatus.Accepted)
+            {
+                SemanticAssistantPaletteHost.PublishProgress("Interpretando la instrucción con IA…");
+            }
             BlockInsertionRequest intent = Task.Run(() =>
                 interpreter.InterpretAsync(instructionText, interaction)).GetAwaiter().GetResult();
             editor.WriteMessage($"\nNL: intent={intent.Kind}, model={intent.BlockName}, qty={intent.Quantity}, " +
@@ -153,7 +178,15 @@ public sealed class ConversationalInsertionCommands
                     editor.WriteMessage($"\n  {issue}");
                 }
                 editor.WriteMessage("\nACLARACIÓN REQUERIDA: reformula la instrucción y vuelve a ejecutar CSA_INSERT_NL. Ninguna escritura.\n");
+                if (queueStatus == CadNlPaletteRequestTakeStatus.Accepted)
+                {
+                    SemanticAssistantPaletteHost.PublishStatus("Aclaración: " + string.Join(" | ", bridge.Issues.Take(6)), true);
+                }
                 return;
+            }
+            if (queueStatus == CadNlPaletteRequestTakeStatus.Accepted)
+            {
+                SemanticAssistantPaletteHost.PublishProgress("Evaluando restricciones y alternativas…");
             }
             CadDrawingDryRunPlacementInput2D input = bridge.Input!;
             editor.WriteMessage($"\nPLANNING: refGap={Fmt(input.ReferenceGapMm)} mm, " +
@@ -171,6 +204,11 @@ public sealed class ConversationalInsertionCommands
                     editor.WriteMessage($"\n  [{issue.Code}] {issue.Message}");
                 }
                 editor.WriteMessage("\nNinguna escritura.\n");
+                if (queueStatus == CadNlPaletteRequestTakeStatus.Accepted)
+                {
+                    SemanticAssistantPaletteHost.PublishStatus("No se encontraron alternativas viables. " +
+                        session?.UserGuidance, true);
+                }
                 return;
             }
             foreach (ExplainablePlacementOption2D option in session.Options)
@@ -181,6 +219,21 @@ public sealed class ConversationalInsertionCommands
                     editor.WriteMessage($"\n  {item.BlockName} ({Fmt(item.Pose.OriginMm.XMm)}, " +
                         $"{Fmt(item.Pose.OriginMm.YMm)}) rot={Fmt(item.Pose.RotationRadians)} rad");
                 }
+            }
+            if (queueStatus == CadNlPaletteRequestTakeStatus.Accepted)
+            {
+                if (!CadNlPaletteVisualWorkflow.TryStage(document, instructionText, intent,
+                    snapshot, session, catalogPath, catalogHash,
+                    out NlVisualReviewPresentation? visual, out string error))
+                {
+                    editor.WriteMessage("\nBLOCKED: " + error + " Ninguna escritura.\n");
+                    SemanticAssistantPaletteHost.PublishStatus(error, true);
+                    return;
+                }
+                SemanticAssistantPaletteHost.PublishPlanning(visual!);
+                editor.WriteMessage("\nREVISION VISUAL: abre la paleta 'Inserción NL', " +
+                    "elige una alternativa y completa atributos. Ninguna escritura.\n");
+                return;
             }
             PromptResult optionAnswer = editor.GetString(new PromptStringOptions(
                 "\nID de alternativa (ESC para cancelar): ") { AllowSpaces = false });
@@ -308,6 +361,10 @@ public sealed class ConversationalInsertionCommands
         {
             editor.WriteMessage($"\nCSA_INSERT_NL failed: {exception.Message}");
             editor.WriteMessage("\nNo successful commit reported. Inspect DWG before retrying.\n");
+            if (queueStatus == CadNlPaletteRequestTakeStatus.Accepted)
+            {
+                SemanticAssistantPaletteHost.PublishStatus("Error en planificación: " + exception.Message, true);
+            }
         }
     }
 

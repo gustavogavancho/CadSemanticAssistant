@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using Autodesk.AutoCAD.ApplicationServices;
 using CadSemanticAssistant.Application.Geometry;
+using CadSemanticAssistant.Presentation.Wpf.Views;
 using AcadApplication = Autodesk.AutoCAD.ApplicationServices.Application;
 
 namespace CadSemanticAssistant.Plugin.Services;
@@ -13,6 +14,7 @@ namespace CadSemanticAssistant.Plugin.Services;
 public static class CadNlPaletteDispatch
 {
     private static readonly CadNlPaletteRequestQueue Queue = new();
+    private static readonly CadNlVisualActionQueue ActionQueue = new();
     private static readonly ConditionalWeakTable<Document, DocumentIdentity> Identities = new();
 
     public static (bool Accepted, string Message) Submit(string instruction)
@@ -21,6 +23,10 @@ public static class CadNlPaletteDispatch
         if (document is null)
         {
             return (false, "Abre una copia de dibujo DWG en AutoCAD.");
+        }
+        if (CadNlPaletteVisualWorkflow.HasPending())
+        {
+            return (false, "Ya hay una solicitud abierta. Cancélala antes de enviar otra.");
         }
         string identity = GetIdentity(document);
         if (!Queue.TryEnqueue(identity, document.Name, instruction, DateTimeOffset.UtcNow,
@@ -33,7 +39,7 @@ public static class CadNlPaletteDispatch
             // Deliberately pass ONLY the fixed command: NL remains in the queue.
             document.SendStringToExecute(CadNlPaletteRequestQueue.AutoCadCommandText,
                 true, false, false);
-            return (true, message);
+            return (true, "Instrucción recibida. AutoCAD está interpretando y planificando.");
         }
         catch (System.Exception exception)
         {
@@ -47,6 +53,73 @@ public static class CadNlPaletteDispatch
         ArgumentNullException.ThrowIfNull(document);
         return Queue.Take(GetIdentity(document), document.Name,
             DateTimeOffset.UtcNow, out instruction);
+    }
+
+    public static (bool Accepted, string Message) SubmitReview(NlVisualReviewSubmission submission)
+    {
+        ArgumentNullException.ThrowIfNull(submission);
+        CadNlVisualAction action = new()
+        {
+            Kind = CadNlVisualActionKind.Review,
+            SessionId = submission.SessionId,
+            OptionId = submission.OptionId,
+            AttributesByProposalKey = submission.AttributesByProposalKey
+        };
+        return SubmitAction(action, "CSA_NL_REVIEW\n");
+    }
+
+    public static (bool Accepted, string Message) SubmitConfirmation(string sessionId)
+    {
+        CadNlVisualAction action = new()
+        {
+            Kind = CadNlVisualActionKind.Confirm,
+            SessionId = sessionId
+        };
+        return SubmitAction(action, "CSA_NL_CONFIRM\n");
+    }
+
+    public static (bool Accepted, string Message) CancelReview(string sessionId)
+    {
+        Document? document = AcadApplication.DocumentManager.MdiActiveDocument;
+        if (document is null || !CadNlPaletteVisualWorkflow.Cancel(document, sessionId))
+        {
+            return (false, "Esta sesión no pertenece al DWG activo o ya ha caducado.");
+        }
+        ActionQueue.Discard();
+        return (true, "Sesión cancelada. Ninguna escritura en el DWG.");
+    }
+
+    public static CadNlPaletteRequestTakeStatus TakeAction(Document document,
+        CadNlVisualActionKind kind, out CadNlVisualAction? action)
+    {
+        return ActionQueue.Take(GetIdentity(document), document.Name,
+            kind, DateTimeOffset.UtcNow, out action);
+    }
+
+    private static (bool Accepted, string Message) SubmitAction(CadNlVisualAction action,
+        string fixedCommand)
+    {
+        Document? document = AcadApplication.DocumentManager.MdiActiveDocument;
+        if (document is null || !CadNlPaletteVisualWorkflow.HasPending())
+        {
+            return (false, "No existe una sesión visual pendiente para este DWG.");
+        }
+        if (!ActionQueue.TryEnqueue(GetIdentity(document), document.Name,
+            action, DateTimeOffset.UtcNow, out string message))
+        {
+            return (false, message);
+        }
+        try
+        {
+            // Fixed command ONLY. User input is never concatenated into the command line.
+            document.SendStringToExecute(fixedCommand, true, false, false);
+            return (true, message);
+        }
+        catch (System.Exception exception)
+        {
+            ActionQueue.Discard();
+            return (false, "No se pudo iniciar el comando: " + exception.Message);
+        }
     }
 
     private static string GetIdentity(Document document)
