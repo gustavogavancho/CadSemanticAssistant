@@ -1,0 +1,1004 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "CSA-NL-HO-v1.7-A2E",
+  "description": "Prospective candidate set after A2D. Human gold review required before freeze; not independent human annotation. Interpretation only.",
+  "cases": [
+    {
+      "caseId": "PE-001",
+      "category": "mode",
+      "utterance": "Para la BEACON_A que vas a añadir, quiero que permanezca encendida todo el tiempo.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-002",
+      "category": "mode",
+      "utterance": "Añade una BEACON_A cuya luz se encienda y se apague repetidamente.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-003",
+      "category": "mode",
+      "utterance": "Dibuja una BEACON_A con iluminación sostenida.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-004",
+      "category": "mode",
+      "utterance": "Incorpora una BEACON_A que emita pulsos de luz repetidos.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-005",
+      "category": "mode",
+      "utterance": "Quiero una BEACON_A que mantenga su luminosidad sin interrupciones.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-006",
+      "category": "mode",
+      "utterance": "Crea una BEACON_A que alterne encendido y apagado.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-007",
+      "category": "mode",
+      "utterance": "Añade una BEACON_A en régimen de iluminación permanente.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-008",
+      "category": "mode",
+      "utterance": "Inserta una BEACON_A con ciclos sucesivos de luz y oscuridad.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-009",
+      "category": "mode",
+      "utterance": "Pon una BEACON_A con el modo de iluminación estable.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-010",
+      "category": "mode",
+      "utterance": "Incorpora una BEACON_A que lance ráfagas luminosas periódicas.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-011",
+      "category": "mode",
+      "utterance": "Necesito una BEACON_A que siga iluminada de forma ininterrumpida.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-012",
+      "category": "mode",
+      "utterance": "Instala una BEACON_A con una sucesión de encendidos breves.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-013",
+      "category": "color",
+      "utterance": "Añade una BEACON_A de tonalidad roja.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Red"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-014",
+      "category": "color",
+      "utterance": "Quiero una BEACON_A con emisión de color verde.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Green"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-015",
+      "category": "color",
+      "utterance": "Crea una BEACON_A cuya iluminación sea de tonalidad ámbar.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Amber"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-016",
+      "category": "color",
+      "utterance": "Para la nueva BEACON_A selecciona el valor Red.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Red"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-017",
+      "category": "color",
+      "utterance": "Incorpora una BEACON_A con COLOR igual a Green.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Green"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-018",
+      "category": "color",
+      "utterance": "Dibuja una BEACON_A y asigna Amber al atributo COLOR.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Amber"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-019",
+      "category": "color",
+      "utterance": "Necesito una BEACON_A cuyo indicador se vea rojo.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Red"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-020",
+      "category": "color",
+      "utterance": "Monta una BEACON_A que ilumine en verde, vinculada a MA-081.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Green",
+          "PARENT_CODE": "MA-081"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-021",
+      "category": "negacion_ambiguedad",
+      "utterance": "Añade una BEACON_A roja, no verde.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Red"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-022",
+      "category": "negacion_ambiguedad",
+      "utterance": "Inserta una BEACON_A en modo Flash, no Steady.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-023",
+      "category": "negacion_ambiguedad",
+      "utterance": "Quiero una BEACON_A verde y no ámbar.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Green"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-024",
+      "category": "negacion_ambiguedad",
+      "utterance": "Crea una BEACON_A en modo Steady en vez de Flash.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-025",
+      "category": "negacion_ambiguedad",
+      "utterance": "Añade una BEACON_A por debajo de algún equipo, todavía no sé cuál.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "Unresolved",
+          "direction": "Below",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-026",
+      "category": "negacion_ambiguedad",
+      "utterance": "Coloca una BEACON_A junto al bloque que he seleccionado, sin decidir el lado.",
+      "selectedEntityCount": 1,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "SelectedEntity",
+          "direction": "Unresolved",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-027",
+      "category": "negacion_ambiguedad",
+      "utterance": "Inserta una BEACON_A a la izquierda, aún no he elegido la referencia.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "Unresolved",
+          "direction": "Left",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-028",
+      "category": "negacion_ambiguedad",
+      "utterance": "Sitúa una BEACON_A al lado de una máquina que todavía no he identificado.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "Unresolved",
+          "direction": "Unresolved",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-029",
+      "category": "omision",
+      "utterance": "Añade una BEACON_A; decidiré su color y modo en otra ocasión.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-030",
+      "category": "omision",
+      "utterance": "Crea una BEACON_A verde y reserva la elección del modo para luego.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Green"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-031",
+      "category": "omision",
+      "utterance": "Inserta una BEACON_A en modo Flash; no asignes todavía COLOR.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-032",
+      "category": "omision",
+      "utterance": "Necesito una BEACON_A para MA-082; aún no he elegido ni color ni funcionamiento.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "PARENT_CODE": "MA-082"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-033",
+      "category": "omision",
+      "utterance": "Añade un RACK_SC1_A de 9 metros de altura; la capacidad queda por definir.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC1_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "9000"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-034",
+      "category": "omision",
+      "utterance": "Crea un RACK_SC2_A con capacidad de 37 huecos; ya indicaré la altura.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 1,
+        "attributes": {
+          "CAPACITY": "37"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-035",
+      "category": "omision",
+      "utterance": "Pon una BEACON_A ámbar para MA-083; pospón la configuración del modo.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Amber",
+          "PARENT_CODE": "MA-083"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-036",
+      "category": "omision",
+      "utterance": "Incorpora una BEACON_A en modo Steady para MA-084; elegiremos el color más tarde.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady",
+          "PARENT_CODE": "MA-084"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-037",
+      "category": "espacial",
+      "utterance": "Añade una MACHINE_A por encima del objeto seleccionado.",
+      "selectedEntityCount": 1,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MACHINE_A",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "SelectedEntity",
+          "direction": "Above",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-038",
+      "category": "espacial",
+      "utterance": "Coloca dos MACHINE_B debajo de MA-085, con 900 mm entre los nuevos bloques.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MACHINE_B",
+        "quantity": 2,
+        "attributes": {},
+        "placement": {
+          "reference": "InstanceCode",
+          "direction": "Below",
+          "referenceInstanceCode": "MA-085",
+          "interBlockSpacingMm": 900,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-039",
+      "category": "espacial",
+      "utterance": "Inserta una MACHINE_C a la derecha de MA-086 con holgura mínima de 650 mm.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MACHINE_C",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "InstanceCode",
+          "direction": "Right",
+          "referenceInstanceCode": "MA-086",
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": 650,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-040",
+      "category": "espacial",
+      "utterance": "Pon tres RACK_SC3_A a la izquierda del seleccionado, separados entre sí 1,3 metros.",
+      "selectedEntityCount": 1,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC3_A",
+        "quantity": 3,
+        "attributes": {},
+        "placement": {
+          "reference": "SelectedEntity",
+          "direction": "Left",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": 1300,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-041",
+      "category": "espacial",
+      "utterance": "Incorpora una MACHINE_D debajo del elemento seleccionado con holgura mínima de 0,9 m.",
+      "selectedEntityCount": 1,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MACHINE_D",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "SelectedEntity",
+          "direction": "Below",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": 900,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-042",
+      "category": "espacial",
+      "utterance": "Sitúa dos RACK_SC1_A por encima de RK-087 con 850 mm entre ellos.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC1_A",
+        "quantity": 2,
+        "attributes": {},
+        "placement": {
+          "reference": "InstanceCode",
+          "direction": "Above",
+          "referenceInstanceCode": "RK-087",
+          "interBlockSpacingMm": 850,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-043",
+      "category": "espacial",
+      "utterance": "Añade una RACK_SC2_A a la derecha del bloque seleccionado.",
+      "selectedEntityCount": 1,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "SelectedEntity",
+          "direction": "Right",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-044",
+      "category": "espacial",
+      "utterance": "Coloca dos MACHINE_A a la izquierda de MA-088, con 1,1 m entre las nuevas máquinas y holgura mínima de 300 mm.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "MACHINE_A",
+        "quantity": 2,
+        "attributes": {},
+        "placement": {
+          "reference": "InstanceCode",
+          "direction": "Left",
+          "referenceInstanceCode": "MA-088",
+          "interBlockSpacingMm": 1100,
+          "minimumClearanceMm": 300,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "PE-045",
+      "category": "no_soportada",
+      "utterance": "Borra del dibujo todas las MACHINE_C existentes.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Unsupported",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    },
+    {
+      "caseId": "PE-046",
+      "category": "no_soportada",
+      "utterance": "Cambia la rotación de los racks que ya están dibujados.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Unsupported",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    },
+    {
+      "caseId": "PE-047",
+      "category": "no_soportada",
+      "utterance": "Exporta el plano actual a un archivo PDF.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Unsupported",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    },
+    {
+      "caseId": "PE-048",
+      "category": "no_soportada",
+      "utterance": "Sustituye las balizas existentes por botoneras.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Unsupported",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    }
+  ]
+}

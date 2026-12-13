@@ -30,5 +30,7 @@
 	<File Path="scripts/Apply-NlCanonicalizationPatch.ps1" />
 	<File Path="scripts/Run-NlRegressionA2C.ps1" />
 	<File Path="scripts/Apply-NlCanonicalizationA2D.ps1" />
+	<File Path="scripts/Run-NlPostA2DHoldout.ps1" />
+	<File Path="scripts/Run-NlFinalHoldout.ps1" />
   </Folder>
 </Solution>

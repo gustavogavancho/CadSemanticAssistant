@@ -107,7 +107,7 @@ public sealed class OpenAiBlockInsertionIntentInterpreter : IBlockInsertionInten
         return _client;
     }
 
-    private static string BuildPrompt(BlockCatalog catalog, InteractionContext context)
+    internal static string BuildPrompt(BlockCatalog catalog, InteractionContext context)
     {
         StringBuilder prompt = new();
         prompt.AppendLine("""
@@ -131,6 +131,26 @@ public sealed class OpenAiBlockInsertionIntentInterpreter : IBlockInsertionInten
             the application generates provisional identities, and supplies fixed
             MODEL/TYPE attributes. Do NOT invent missing HEIGHT, CAPACITY,
             PARENT_CODE, FUNCTION or other values.
+            For enumerated attributes, the catalog lists allowedValues. Interpret
+            explicitly requested values by meaning, not only exact word matching.
+            If the meaning uniquely matches one allowed value, return that exact
+            canonical value, including its spelling and case. Do not copy a
+            descriptive synonym when its meaning clearly identifies a listed value.
+            For BEACON_A MODE, if both values are listed, Steady means continuous
+            illumination without interruption; Flash means repeated transitions
+            between illumination and darkness. These are semantic definitions,
+            not additional permitted values. Apply them only to that block/attribute.
+            Do not choose a value solely by eliminating a negated option, by
+            default, or from ambiguous alternatives. Respect explicit corrections
+            with a clear affirmative choice. Preserve genuinely unresolved or
+            unsupported attribute constraints as original short phrases in
+            unsupportedRequirements; never silently drop them or guess a value.
+            An explicit postponement of an attribute choice is not a constraint:
+            omit that attribute and do not list the postponement as unsupported.
+            Distinguish such postponements from an actual ambiguous requirement.
+            A clearly expressed supported attribute requirement is not unsupported
+            merely because the user expressed it descriptively. Preserve unrelated
+            unsupported requirements independently; do not remove them.
             Convert user-specified dimensions for catalog numeric attributes to
             catalog units (e.g. 12 m -> 12000 mm). Store numbers as strings
             with invariant decimal point and no unit text.
@@ -167,7 +187,10 @@ public sealed class OpenAiBlockInsertionIntentInterpreter : IBlockInsertionInten
             {
                 string fix = attribute.FixedValue is null ? "" : $", fixed={attribute.FixedValue}";
                 string unit = attribute.Unit is null ? "" : $", unit={attribute.Unit}";
-                prompt.AppendLine($"    {attribute.Name}: {attribute.Type}{fix}{unit}");
+                string allowed = attribute.AllowedValues is { Length: > 0 }
+                    ? $", allowedValues={JsonSerializer.Serialize(attribute.AllowedValues)}"
+                    : string.Empty;
+                prompt.AppendLine($"    {attribute.Name}: {attribute.Type}{fix}{unit}{allowed}");
             }
         }
         return prompt.ToString();

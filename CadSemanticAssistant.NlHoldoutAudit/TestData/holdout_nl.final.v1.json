@@ -1,0 +1,1047 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "CSA-NL-HO-v1.7-A2F",
+  "description": "Prospective candidate after A2F.1; AI-authored gold labels require human review before freeze. NL interpretation only.",
+  "cases": [
+    {
+      "caseId": "FE-001",
+      "category": "equivalencias",
+      "utterance": "Necesito una BEACON_A que siga dando luz de manera uniforme durante su funcionamiento.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-002",
+      "category": "equivalencias",
+      "utterance": "Instala una BEACON_A que alterne momentos iluminados con momentos apagados.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-003",
+      "category": "equivalencias",
+      "utterance": "Pon una BEACON_A cuya señal luminosa se mantenga sin cortes.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-004",
+      "category": "equivalencias",
+      "utterance": "Añade una BEACON_A que produzca una cadena de destellos.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-005",
+      "category": "equivalencias",
+      "utterance": "Quiero una BEACON_A con emisión luminosa mantenida mientras esté activa.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-006",
+      "category": "equivalencias",
+      "utterance": "Crea una BEACON_A que repita la transición de apagada a encendida.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-007",
+      "category": "equivalencias",
+      "utterance": "Incorpora una BEACON_A que conserve el haz luminoso sin parpadeos.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-008",
+      "category": "equivalencias",
+      "utterance": "Dibuja una BEACON_A con iluminación a impulsos sucesivos.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-009",
+      "category": "equivalencias",
+      "utterance": "Coloca una BEACON_A que dé una señal de luz sin pausas.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-010",
+      "category": "equivalencias",
+      "utterance": "Monta una BEACON_A con interrupciones recurrentes de la emisión luminosa.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-011",
+      "category": "equivalencias",
+      "utterance": "Agrega una BEACON_A que emita luz de forma constante mientras funcione.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-012",
+      "category": "equivalencias",
+      "utterance": "Quiero una BEACON_A cuyo indicador se active y desactive una y otra vez.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-013",
+      "category": "combinaciones",
+      "utterance": "Inserta una BEACON_A verde con emisión luminosa mantenida.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady",
+          "COLOR": "Green"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-014",
+      "category": "combinaciones",
+      "utterance": "Añade una BEACON_A ámbar que haga destellos sucesivos.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash",
+          "COLOR": "Amber"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-015",
+      "category": "combinaciones",
+      "utterance": "Crea una BEACON_A roja con luz sin pausas para MA-091.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady",
+          "COLOR": "Red",
+          "PARENT_CODE": "MA-091"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-016",
+      "category": "combinaciones",
+      "utterance": "Monta una BEACON_A verde con encendidos alternados con apagados para MA-092.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash",
+          "COLOR": "Green",
+          "PARENT_CODE": "MA-092"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-017",
+      "category": "combinaciones",
+      "utterance": "Incorpora una BEACON_A ámbar para MA-093, con señal fija.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady",
+          "COLOR": "Amber",
+          "PARENT_CODE": "MA-093"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-018",
+      "category": "combinaciones",
+      "utterance": "Dibuja una BEACON_A roja en modo de destellos para MA-094.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash",
+          "COLOR": "Red",
+          "PARENT_CODE": "MA-094"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-019",
+      "category": "combinaciones",
+      "utterance": "Pon una BEACON_A para MA-095 que emita luz verde sin interrupciones.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady",
+          "COLOR": "Green",
+          "PARENT_CODE": "MA-095"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-020",
+      "category": "combinaciones",
+      "utterance": "Añade una BEACON_A para MA-096 con señal ámbar intermitente.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash",
+          "COLOR": "Amber",
+          "PARENT_CODE": "MA-096"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-021",
+      "category": "negacion_contradiccion",
+      "utterance": "Inserta una BEACON_A de color ámbar, no rojo, con luz fija.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady",
+          "COLOR": "Amber"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-022",
+      "category": "negacion_contradiccion",
+      "utterance": "Quiero una BEACON_A verde, con destellos en lugar de luz continua.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash",
+          "COLOR": "Green"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-023",
+      "category": "negacion_contradiccion",
+      "utterance": "Añade una BEACON_A roja o verde; necesito elegir entre esos colores.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 1
+        }
+      }
+    },
+    {
+      "caseId": "FE-024",
+      "category": "negacion_contradiccion",
+      "utterance": "Crea una BEACON_A que no sea de color rojo.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 1
+        }
+      }
+    },
+    {
+      "caseId": "FE-025",
+      "category": "negacion_contradiccion",
+      "utterance": "Pon una BEACON_A en modo fijo e intermitente simultáneamente.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {},
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 1
+        }
+      }
+    },
+    {
+      "caseId": "FE-026",
+      "category": "negacion_contradiccion",
+      "utterance": "Monta una BEACON_A con modo Flash, rectifico: que sea Steady.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-027",
+      "category": "negacion_contradiccion",
+      "utterance": "Añade una BEACON_A ámbar, pero aún no decido si debe emitir destellos o luz fija.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Amber"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 1
+        }
+      }
+    },
+    {
+      "caseId": "FE-028",
+      "category": "negacion_contradiccion",
+      "utterance": "Inserta una BEACON_A roja cuyo modo no sea Flash.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "COLOR": "Red"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 1
+        }
+      }
+    },
+    {
+      "caseId": "FE-029",
+      "category": "temporal_no_soportada",
+      "utterance": "Agrega una BEACON_A roja con un destello cada 750 ms.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash",
+          "COLOR": "Red"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 1
+        }
+      }
+    },
+    {
+      "caseId": "FE-030",
+      "category": "temporal_no_soportada",
+      "utterance": "Instala una BEACON_A que parpadee cuatro veces por segundo.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 1
+        }
+      }
+    },
+    {
+      "caseId": "FE-031",
+      "category": "temporal_no_soportada",
+      "utterance": "Crea una BEACON_A ámbar intermitente con frecuencia de 2 Hz.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash",
+          "COLOR": "Amber"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 1
+        }
+      }
+    },
+    {
+      "caseId": "FE-032",
+      "category": "temporal_no_soportada",
+      "utterance": "Pon una BEACON_A con luz fija durante exactamente 15 segundos.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 1
+        }
+      }
+    },
+    {
+      "caseId": "FE-033",
+      "category": "temporal_no_soportada",
+      "utterance": "Dibuja una BEACON_A verde con destellos de 120 ms de duración.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash",
+          "COLOR": "Green"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 1
+        }
+      }
+    },
+    {
+      "caseId": "FE-034",
+      "category": "temporal_no_soportada",
+      "utterance": "Añade una BEACON_A con señal continua que se apague automáticamente al cabo de 30 segundos.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 1
+        }
+      }
+    },
+    {
+      "caseId": "FE-035",
+      "category": "temporal_no_soportada",
+      "utterance": "Monta una BEACON_A roja intermitente con intervalo de 1,5 segundos entre destellos.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash",
+          "COLOR": "Red"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 1
+        }
+      }
+    },
+    {
+      "caseId": "FE-036",
+      "category": "temporal_no_soportada",
+      "utterance": "Incorpora una BEACON_A con luz fija que se active tras una espera de 8 segundos.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady"
+        },
+        "placement": {
+          "reference": "None",
+          "direction": "None",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 1
+        }
+      }
+    },
+    {
+      "caseId": "FE-037",
+      "category": "espacial_semantica",
+      "utterance": "Sitúa una BEACON_A roja de luz fija encima del elemento seleccionado, con holgura mínima de 420 mm.",
+      "selectedEntityCount": 1,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady",
+          "COLOR": "Red"
+        },
+        "placement": {
+          "reference": "SelectedEntity",
+          "direction": "Above",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": 420,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-038",
+      "category": "espacial_semantica",
+      "utterance": "Añade dos BEACON_A verdes intermitentes a la derecha de MA-097, separadas entre sí 650 mm.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 2,
+        "attributes": {
+          "MODE": "Flash",
+          "COLOR": "Green"
+        },
+        "placement": {
+          "reference": "InstanceCode",
+          "direction": "Right",
+          "referenceInstanceCode": "MA-097",
+          "interBlockSpacingMm": 650,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-039",
+      "category": "espacial_semantica",
+      "utterance": "Coloca una BEACON_A ámbar con luz continua debajo de MA-098.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady",
+          "COLOR": "Amber"
+        },
+        "placement": {
+          "reference": "InstanceCode",
+          "direction": "Below",
+          "referenceInstanceCode": "MA-098",
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-040",
+      "category": "espacial_semantica",
+      "utterance": "Inserta dos BEACON_A rojas en modo Flash a la izquierda del bloque seleccionado, con 0,45 m entre ellas.",
+      "selectedEntityCount": 1,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 2,
+        "attributes": {
+          "MODE": "Flash",
+          "COLOR": "Red"
+        },
+        "placement": {
+          "reference": "SelectedEntity",
+          "direction": "Left",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": 450,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-041",
+      "category": "espacial_semantica",
+      "utterance": "Añade una RACK_SC1_A de 8,5 m de altura a la derecha de RK-099 con holgura mínima de 250 mm.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC1_A",
+        "quantity": 1,
+        "attributes": {
+          "HEIGHT": "8500"
+        },
+        "placement": {
+          "reference": "InstanceCode",
+          "direction": "Right",
+          "referenceInstanceCode": "RK-099",
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": 250,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-042",
+      "category": "espacial_semantica",
+      "utterance": "Coloca dos RACK_SC2_A con capacidad de 28 huecos cada una encima del seleccionado, separadas entre sí 1,4 metros.",
+      "selectedEntityCount": 1,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "RACK_SC2_A",
+        "quantity": 2,
+        "attributes": {
+          "CAPACITY": "28"
+        },
+        "placement": {
+          "reference": "SelectedEntity",
+          "direction": "Above",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": 1400,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-043",
+      "category": "espacial_semantica",
+      "utterance": "Dibuja una BEACON_A verde de luz fija al lado del elemento seleccionado, sin decidir todavía el lado.",
+      "selectedEntityCount": 1,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Steady",
+          "COLOR": "Green"
+        },
+        "placement": {
+          "reference": "SelectedEntity",
+          "direction": "Unresolved",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-044",
+      "category": "espacial_semantica",
+      "utterance": "Inserta una BEACON_A ámbar con destellos a la derecha de un equipo que aún no he identificado.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Insert",
+        "blockName": "BEACON_A",
+        "quantity": 1,
+        "attributes": {
+          "MODE": "Flash",
+          "COLOR": "Amber"
+        },
+        "placement": {
+          "reference": "Unresolved",
+          "direction": "Right",
+          "referenceInstanceCode": null,
+          "interBlockSpacingMm": null,
+          "minimumClearanceMm": null,
+          "minUnsupportedRequirements": 0
+        }
+      }
+    },
+    {
+      "caseId": "FE-045",
+      "category": "no_soportada",
+      "utterance": "Elimina todas las balizas que tengan el atributo COLOR en rojo.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Unsupported",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    },
+    {
+      "caseId": "FE-046",
+      "category": "no_soportada",
+      "utterance": "Cambia el nombre de la capa de las máquinas existentes.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Unsupported",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    },
+    {
+      "caseId": "FE-047",
+      "category": "no_soportada",
+      "utterance": "Inserta una BEACON_A y una MACHINE_B en la misma operación.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Unsupported",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    },
+    {
+      "caseId": "FE-048",
+      "category": "no_soportada",
+      "utterance": "Duplica mediante simetría los racks existentes respecto al eje vertical.",
+      "selectedEntityCount": 0,
+      "expected": {
+        "kind": "Unsupported",
+        "blockName": null,
+        "quantity": null,
+        "attributes": {},
+        "placement": null
+      }
+    }
+  ]
+}
